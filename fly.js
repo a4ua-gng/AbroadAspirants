@@ -5,7 +5,7 @@ import { open, locked } from './opps-open.js';
 import { portals } from './portals.js';
 
 const names = { hs: 'High school', ug: 'Undergraduate', ms: 'Masters', phd: 'PhD', grad: 'Graduates', any: 'Any level' };
-const kinds = { scholarship: 'Scholarship', exchange: 'Exchange', research: 'Research programme', competition: 'Competition', course: 'Course', volunteering: 'Volunteering', advice: 'Advice', board: 'Youth board', fellowship: 'Fellowship', summer: 'Summer programme', conference: 'Conference', mun: 'Model UN', aid: 'University aid', school: 'School', hackathon: 'Hackathon', work: 'Work programme', loan: 'Scholarship loan', award: 'Award' };
+const kinds = { scholarship: 'Scholarship', exchange: 'Exchange', research: 'Research program', competition: 'Competition', course: 'Course', volunteering: 'Volunteering', advice: 'Advice', board: 'Youth board', fellowship: 'Fellowship', summer: 'Summer program', conference: 'Conference', mun: 'Model UN', aid: 'University aid', school: 'School', hackathon: 'Hackathon', work: 'Work program', loan: 'Scholarship loan', award: 'Award' };
 const money = { full: 'Fully funded', part: 'Partly funded', need: 'Need-based aid', free: 'Free', aid: 'Financial aid available', prize: 'Prizes', low: 'Small fee', paid: 'Paid entry' };
 const rad = Math.PI / 180, apart = (a, b) => Math.round(6371 * 2 * Math.asin(Math.sqrt(Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2)));
 const clock = tz => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz });
@@ -70,11 +70,11 @@ function onAir(p, u, alt) {
 }
 
 /* ---------- what is open to you ---------- */
-let level = ''; const fits = o => !level || o.level.includes(level) || o.level.includes('any') || (level === 'ms' && o.level.includes('grad')), fresh = o => !o.date || left(o.date) >= 0;
+let level = ''; try { level = localStorage.getItem('aa-level') || ''; } catch { /* private window */ } const fits = o => !level || o.level.includes(level) || o.level.includes('any') || (level === 'ms' && o.level.includes('grad')), fresh = o => !o.date || left(o.date) >= 0;
 const pickOpp = to => ({ open: open.filter(o => o.to === to && fresh(o) && fits(o)), shut: locked.filter(o => o.to === to && fresh(o) && fits(o)) });
-const counts = () => { const keep = level; level = ''; const a = pickOpp(state.to.id), b = pickOpp('XX'); level = keep; return { here: a.open.length + a.shut.length, total: a.open.length + a.shut.length + b.open.length + b.shut.length }; };
+const counts = (at = '') => { const keep = level; level = at; const a = pickOpp(state.to.id), b = pickOpp('XX'); level = keep; return { here: a.open.length + a.shut.length, total: a.open.length + a.shut.length + b.open.length + b.shut.length }; };
 const levels = o => o.level.map(l => names[l]).join(', '), when = o => o.date ? `Closes ${day(o.date)}` : 'Check the official page for this year\'s dates';
-const card = o => el('a', { className: 'opp', href: o.url, target: '_blank', rel: 'noopener' }, el('strong', {}, o.name), el('span', { className: 'by' }, `${o.by}. ${kinds[o.type]}`), el('span', { className: 'is' }, `${o.what}.`), el('span', { className: 'facts' }, `${money[o.fund]}. ${levels(o)}`, el('span', {}, when(o))));
+const card = o => el('a', { className: 'opp', href: o.url, target: '_blank', rel: 'noopener' }, el('strong', {}, o.name), el('span', { className: 'by' }, `${o.by}. ${kinds[o.type]}`), el('span', { className: 'is' }, `${o.what}.${o.note ? ` ${o.note}.` : ''}`), el('span', { className: 'facts' }, `${money[o.fund]}. ${levels(o)}`, el('span', {}, when(o))));
 const lock = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const d = document.createElementNS('http://www.w3.org/2000/svg', 'path'); d.setAttribute('fill', 'currentColor'); d.setAttribute('d', 'M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z'); s.append(d); return s; };
 const shut = o => el('li', { className: 'shut-card' }, lock(), el('i', { style: `width:${Math.min(80, 26 + o.len * 1.6)}%` }), el('i', { style: 'width:88%' }), el('b', {}, `${kinds[o.type]}. ${money[o.fund]}`), el('span', {}, `${levels(o)}. ${o.date ? `Closes ${day(o.date)}` : 'Name and link in the group'}`));
 function group(title, { open: a, shut: b }, place) {
@@ -83,10 +83,10 @@ function group(title, { open: a, shut: b }, place) {
     rest ? el('div', { className: 'vault' }, el('ul', { className: 'shuts' }, shown.map(shut)), el('div', { className: 'unlock' }, el('p', {}, `${rest} more ${rest === 1 ? 'is' : 'are'} locked${place}. ${rest === 1 ? 'Its name and link are' : 'Their names and links are'} in the group.`), el('a', { className: 'btn', href: JOIN, target: '_blank', rel: 'noopener' }, 'Join the group to unlock'))) : null);
 }
 function arrivals() {
-  const p = state.to, c = counts(), the = ['US', 'UK', 'NL', 'AE'].includes(p.id) ? 'the ' : '';
-  $('#l-title').textContent = `${c.total} ways to start.`; $('#l-line').textContent = `${c.here} in ${the}${p.name}, and ${c.total - c.here} you can enter from anywhere. The well-known ones are open below. The rest are in the group.`;
+  const p = state.to, c = counts(level), the = ['US', 'UK', 'NL', 'AE'].includes(p.id) ? 'the ' : '';
+  $('#l-title').textContent = `${c.total} ${c.total === 1 ? 'way' : 'ways'} to start${level ? ` for ${({ hs: 'school students', ug: "a bachelor's", ms: "a master's", phd: 'a PhD' })[level]}` : ''}.`; $('#l-line').textContent = `${c.here} in ${the}${p.name}, and ${c.total - c.here} more you can enter from anywhere. The well-known ones are open below. Members share the names of the rest in the group, with what applying was like.`;
   const keep = level, usable = ['hs', 'ug', 'ms', 'phd'];
-  $('#levels').replaceChildren(...[['', 'Show all'], ...usable.map(k => [k, names[k]])].map(([k, n]) => { const b = el('button', { type: 'button', 'aria-pressed': String(k === level) }, n); b.addEventListener('click', () => { level = k; arrivals(); $$('#levels button').find(x => x.textContent === n).focus(); }); return b; }));
+  $('#levels').replaceChildren(...[['', 'Show all'], ...usable.map(k => [k, names[k]])].map(([k, n]) => { const b = el('button', { type: 'button', 'aria-pressed': String(k === level) }, n); b.addEventListener('click', () => { level = k; try { localStorage.setItem('aa-level', k); } catch { /* private window */ } arrivals(); $$('#levels button').find(x => x.textContent === n).focus(); }); return b; }));
   const here = pickOpp(p.id), any = pickOpp('XX'), portal = portals[p.id];
   $('#cards').replaceChildren(...[
     group(`In ${the}${p.name}`, here, ` in ${the}${p.name}`) || el('p', { className: 'group' }, `Nothing at this level in ${the}${p.name} on our list yet. Ask in the group.`),
@@ -109,5 +109,5 @@ $('#save').addEventListener('click', async () => {
 
 /* ---------- start ---------- */
 const asked = new URLSearchParams(location.search).get('to') || '';
-if (calm) root.classList.add('flat'); else import('./globe.js').then(m => m.startGlobe({ canvas: $('#stage'), state, onAir, tip: $('#tip'), onPick: book })).then(g => { state.stage = window.aaGlobe = g; if (state.mode !== 'desk') { g.pick(state.from, state.to); } }).catch(e => { console.warn('3D unavailable:', e.message); root.classList.add('flat'); });
+if (calm) root.classList.add('flat'); else import('./globe.js').then(m => m.startGlobe({ canvas: $('#stage'), state, onAir, tip: $('#tip'), onPick: book })).then(g => { state.stage = window.aaGlobe = g; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('turning'))); if (state.mode !== 'desk') { g.pick(state.from, state.to); } }).catch(e => { console.warn('3D unavailable:', e.message); root.classList.add('flat'); });
 locate().then(([s, text]) => { if (!touched) { from.value = label(s); note.textContent = text; state.stage?.home(s); state.here = s; } else note.textContent = ''; const hit = asked && (places.find(p => p.id === asked.toUpperCase()) || find(asked)[0]); if (hit) book(hit); else if (asked) complain(to, `We have no route to "${asked}" yet. Try a country such as Japan or Germany.`); });

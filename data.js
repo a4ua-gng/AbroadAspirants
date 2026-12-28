@@ -3,27 +3,33 @@
 // Members are shown by initial until they agree to be named. When someone says yes,
 // replace their initial with their first name on this list and it changes everywhere.
 export const people = {
-  R: 'R.', AS: 'A.', B: 'B.', D: 'D.', AA: 'A.', V: 'V.', T: 'T.', M: 'M.',
-  SK: 'S.', Q: 'Member', SW: 'S.', J: 'J.', TN: 'T.', AR: 'A.', AN: 'A.',
-  SH: 'S.', BH: 'B.', AD: 'A.', HT: 'H.', RO: 'R.', P: 'P.', JV: 'J.', SR: 'S.', VR: 'V.',
-  AY: 'A.', SJ: 'S.', PL: 'P.', SD: 'S.', SO: 'S.', OM: 'Ö.', ME: 'M.', ZF: 'Z.', KP: 'K.', BV: 'B.', X: 'A member', BG: 'B.', PS: 'P.', CU: 'C.', DH: 'D.', KR: 'K.', HU: 'H.', MW: 'M.',
-  iA: 'A.', iK: 'K.', // the same two people as below, by initial, on the pages about trips
+  m28: 'R.', m5: 'A.', m7: 'B.', m12: 'D.', m1: 'A.', m39: 'V.', m37: 'T.', m20: 'M.',
+  m33: 'S.', m27: 'Member', m36: 'S.', m16: 'J.', m38: 'T.', m4: 'A.', m3: 'A.',
+  m31: 'S.', m9: 'B.', m2: 'A.', m14: 'H.', m29: 'R.', m24: 'P.', m17: 'J.', m35: 'S.', m40: 'V.',
+  m6: 'A.', m32: 'S.', m25: 'P.', m30: 'S.', m34: 'S.', m23: 'Ö.', m21: 'M.', m41: 'Z.', m18: 'K.', m10: 'B.', X: 'A member', m8: 'B.', m26: 'P.', m11: 'C.', m13: 'D.', m19: 'K.', m15: 'H.', m22: 'M.',
+  m42: 'A.', m43: 'K.', // the same two people as below, by initial, on the pages about trips
   harsh: 'Harsh', arish: 'Arish', sahas: 'Sahas', nawaz: 'Nawaz', kunjal: 'Kunjal',
 };
 
 // The chats on the phone. Words are copied from the group as they were sent.
 export const chats = [
-  { day: '1 July 2026', messages: [
-    ['R', 'GUYSSS!!!!!!', '10:18 PM'],
-    ['R', 'I AM GOING TO EGYPT FOR A HACKATHON\nFULLY FUNDED!!!!!!!!', '10:18 PM'],
-    ['R', 'Thnx a lot it still feels pretty unreal', '10:19 PM'],
-    ['VR', 'Congratulations mannnnn!!', '10:20 PM'],
-    ['AS', 'Wohhh!! Congratulations 🎊', '10:24 PM'],
+  { day: '8 June 2026', messages: [
+    ['arish', "Gng, who's flying ALONE for the first time?", '8:51 PM'],
+    ['m18', 'Mee', '8:51 PM'],
+    ['kunjal', 'I was.. but now you are travelling with me!', '8:56 PM'],
+    ['arish', 'Gonna meet everyone', '9:01 PM'],
   ] },
   { day: '1 July 2026', messages: [
-    ['AA', "This year I'll be going to Japan for a semester.", '6:13 PM'],
-    ['AA', 'Have a great day!!', '6:13 PM'],
-    ['P', 'WE ARE GETTING VLOGS FROM JAPAN AND EGYPT', '10:25 PM'],
+    ['m28', 'GUYSSS!!!!!!', '10:18 PM'],
+    ['m28', 'I AM GOING TO EGYPT FOR A HACKATHON\nFULLY FUNDED!!!!!!!!', '10:18 PM'],
+    ['m28', 'Thnx a lot it still feels pretty unreal', '10:19 PM'],
+    ['m40', 'Congratulations mannnnn!!', '10:20 PM'],
+    ['m5', 'Wohhh!! Congratulations 🎊', '10:24 PM'],
+  ] },
+  { day: '1 July 2026', messages: [
+    ['m1', "This year I'll be going to Japan for a semester.", '6:13 PM'],
+    ['m1', 'Have a great day!!', '6:13 PM'],
+    ['m24', 'WE ARE GETTING VLOGS FROM JAPAN AND EGYPT', '10:25 PM'],
   ] },
   { day: 'June 2026', messages: [
     ['harsh', 'I GOT ITALY', '11:02 PM'],
@@ -34,9 +40,9 @@ export const chats = [
 
 // Dates checked on each organiser's own page on 28 December 2026.
 export const deadlines = [
-  { name: 'Oxford Essay Prize', by: 'OCAR Academy', date: '2027-01-03', what: 'Essay competition, ages 14 to 18', cost: '£5 late registration fee', url: 'https://oxford-research.uk.com/essay-competition' },
+  { name: 'Oxford Essay Prize', by: 'OCAR Academy', date: '2027-01-03', what: 'Essay competition, ages 14 to 18', cost: 'Late registration, small fee', url: 'https://oxford-research.uk.com/essay-competition' },
   { name: 'Non-Trivial Fellowship', by: 'Non-Trivial', date: '2027-01-04', what: 'Online research fellowship for teenagers', cost: 'Scholarships up to $10,000', url: 'https://www.non-trivial.org/apply' },
-  { name: 'AIMI Summer Research', by: 'Stanford', date: '2027-02-01', what: 'AI in medicine, virtual, grades 9 to 12', cost: '$3,000 tuition, aid by 15 January', url: 'https://aimi.stanford.edu/education/summer-research-internship' },
+  { name: 'AIMI Summer Research', by: 'Stanford', date: '2027-02-01', what: 'AI in medicine, virtual, grades 9 to 12', cost: '$3,000. Aid only if you live in the US', url: 'https://aimi.stanford.edu/education/summer-research-internship' },
   { name: 'Science Without Borders', by: 'Living Oceans Foundation', date: '2027-03-01', what: 'Ocean art contest, ages 11 to 19', cost: 'Prizes up to $500', url: 'https://www.livingoceansfoundation.org/science-without-borders-challenge/' },
 ];
 
@@ -50,35 +56,35 @@ export const yearly = [
 
 // `photo` puts a win on the wall of the 3D hall. Every win is in the list under it.
 export const wins = [
-  { place: 'Egypt', what: 'Hack Club Horizons', detail: 'Fully funded hackathon trip', who: ['R'], real: 'pyramid', story: 'egypt' },
-  { place: 'Japan', what: 'Asia Kakehashi Project 2026', detail: 'Finalists and scholars', who: ['AS', 'B', 'D', 'AA', 'V'], photo: 'japan', story: 'japan' },
-  { place: 'Indore', what: 'G-Literati literature festival', detail: 'Selected student', who: ['SW'], real: 'daly', story: 'indore' },
-  { place: 'Rising Star', what: 'Harvard Model United Nations', detail: 'Representing Peru', who: ['SK'], photo: 'boston' },
-  { place: 'Silver', what: "Queen's Commonwealth Essay Competition", detail: '2026', who: ['Q'], photo: 'london' },
-  { place: 'Commended', what: 'John Locke Institute Essay Prize', detail: '2026', who: ['SK'], photo: 'oxford' },
-  { place: 'Pune', what: 'AFS Global STEM Innovators', detail: 'India cohort, 2026', who: ['harsh', 'iA', 'iK', 'AN'], real: 'innovators', story: 'pune' },
-  { place: 'FLEX', what: 'FLEX Global 2027-28', detail: 'Through to the second stage', who: ['harsh', 'iA', 'SW', 'J', 'BV'], photo: 'nyc', story: 'letters' },
-  { place: 'Delhi', what: 'Hacktoberfest Teens Delhi', detail: 'On the team that hosted it', who: ['R'], real: 'lights', story: 'egypt' },
-  { place: 'Korea', what: 'Myongji University', detail: 'Online language exchange', who: ['TN'], photo: 'kr', story: 'hops' },
-  { place: 'Top 10', what: 'MU20 Ambassador', detail: 'Top 10 of 100, with a full scholarship', who: ['SK'], photo: 'clouds' },
-  { place: 'UWC', what: 'United World Colleges, India', detail: 'Shortlisted for entry in 2027', who: ['SW'], story: 'letters' },
-  { place: 'YES', what: 'YES Programme', detail: 'Discovery Day', who: ['R'] },
-  { place: 'Finalist', what: 'FLEX', detail: 'From Uzbekistan', who: ['M'] },
-  { place: 'Japan', what: 'Asia Kakehashi Project+ 2025', detail: 'Four months with a host family', who: ['T'] },
-  { place: 'Kuala Lumpur', what: 'AYIMUN', detail: 'Accepted as a delegate', who: ['TN'] },
+  { place: 'Egypt', what: 'Hack Club Horizons', detail: 'Fully funded hackathon trip', who: ['m28'], real: 'pyramid', story: 'egypt' },
+  { place: 'Japan', what: 'Asia Kakehashi Project 2026', detail: 'Finalists and scholars', who: ['m5', 'm7', 'm12', 'm1', 'm39'], photo: 'japan', story: 'japan' },
+  { place: 'Indore', what: 'G-Literati literature festival', detail: 'Selected student', who: ['m36'], real: 'daly', story: 'indore' },
+  { place: 'Rising Star', what: 'Harvard Model United Nations', detail: 'Representing Peru', who: ['m33'], photo: 'boston' },
+  { place: 'Silver', what: "Queen's Commonwealth Essay Competition", detail: '2026', who: ['m27'], photo: 'london' },
+  { place: 'Commended', what: 'John Locke Institute Essay Prize', detail: '2026', who: ['m33'], photo: 'oxford' },
+  { place: 'Pune', what: 'AFS Global STEM Innovators', detail: 'India cohort, 2026', who: ['harsh', 'm42', 'm43', 'm3'], real: 'innovators', story: 'pune' },
+  { place: 'FLEX', what: 'FLEX Global 2027-28', detail: 'Through to the second stage', who: ['harsh', 'm42', 'm36', 'm16', 'm10'], photo: 'nyc', story: 'letters' },
+  { place: 'Delhi', what: 'Hacktoberfest Teens Delhi', detail: 'On the team that hosted it', who: ['m28'], real: 'lights', story: 'egypt' },
+  { place: 'Korea', what: 'Myongji University', detail: 'Online language exchange', who: ['m38'], photo: 'kr', story: 'hops' },
+  { place: 'Top 10', what: 'MU20 Ambassador', detail: 'Top 10 of 100, with a full scholarship', who: ['m33'], photo: 'wing' },
+  { place: 'UWC', what: 'United World Colleges, India', detail: 'Shortlisted for entry in 2027', who: ['m36'], story: 'letters' },
+  { place: 'YES', what: 'YES Program', detail: 'Discovery Day', who: ['m28'] },
+  { place: 'Finalist', what: 'FLEX', detail: 'From Uzbekistan', who: ['m20'] },
+  { place: 'Japan', what: 'Asia Kakehashi Project+ 2025', detail: 'Four months with a host family', who: ['m37'] },
+  { place: 'Kuala Lumpur', what: 'AYIMUN', detail: 'Accepted as a delegate', who: ['m38'] },
   { place: 'Top 100', what: 'Creator of the Year 2026', detail: 'Public vote, 2,581 votes', who: ['X'] },
-  { place: 'Best Delegate', what: 'Model United Nations', detail: 'July 2026', who: ['iK'] },
-  { place: 'Best Writer', what: 'Literary society bootcamp', detail: 'Award', who: ['SR'] },
+  { place: 'Best Delegate', what: 'Model United Nations', detail: 'July 2026', who: ['m43'] },
+  { place: 'Best Writer', what: 'Literary society bootcamp', detail: 'Award', who: ['m35'] },
 ];
 
 export const reviews = [
-  ['AD', 'he was absolutely the sweetest🥹, encouraged me, so if you\'re seeing this, thank you for being so generous and kind🥹❤️', '❤️'],
-  ['BH', 'Tbh tho this group seems very mature considering it\'s random teens online', '😂'],
-  ['HT', 'I love this conversation. Would love to continue it, when it is not 3:00am here. 😂🥀', '🥀'],
-  ['JV', 'I\'m here to explore scholarships, study abroad opportunities, and figure out how people my age already have five international awards and a startup 😭', '😭'],
-  ['RO', 'Hmm thanks again! Rly helped me', '🙌'],
-  ['AN', 'I miss y\'all too gng 🥀💔', '💔'],
-  ['AD', 'Harsh do you know you\'re a angel sent by heaven, doing such wonderful work💌', '💌'],
+  ['m2', 'he was absolutely the sweetest🥹, encouraged me, so if you\'re seeing this, thank you for being so generous and kind🥹❤️', '❤️'],
+  ['m9', 'Tbh tho this group seems very mature considering it\'s random teens online', '😂'],
+  ['m14', 'I love this conversation. Would love to continue it, when it is not 3:00am here. 😂🥀', '🥀'],
+  ['m17', 'I\'m here to explore scholarships, study abroad opportunities, and figure out how people my age already have five international awards and a startup 😭', '😭'],
+  ['m29', 'Hmm thanks again! Rly helped me', '🙌'],
+  ['m3', 'I miss y\'all too gng 🥀💔', '💔'],
+  ['m2', 'Harsh do you know you\'re a angel sent by heaven, doing such wonderful work💌', '💌'],
 ];
 
 // Messages by hour of the day in the informal group, 15 February to 14 November 2026.

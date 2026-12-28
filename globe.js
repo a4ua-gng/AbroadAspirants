@@ -27,7 +27,7 @@ export async function startGlobe({ canvas, state, onAir, tip, onPick }) {
   addEventListener('pointerup', e => { if (hold && moved < 8) { const p = pickAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 22 : 30); if (p) { tip.classList.remove('on'); document.body.style.cursor = ''; onPick(p); } } hold = false; }); addEventListener('pointercancel', () => { hold = false; });
   function pickAt(x, y, reach) { let best = null, d = reach; for (const { p } of dots) { const s = earth.locate(p); if (!s) continue; const k = Math.hypot(s[0] * W - x, s[1] * H - y); if (k < d) { d = k; best = p; } } return best; }
 
-  const place = () => wide() ? [mix(.46, .5, zoom), 0] : [0, -.86], far = () => wide() ? 3.3 : 5.4;
+  const place = () => wide() ? [mix(.56, .5, zoom), 0] : [0, -.86], far = () => wide() ? 3.3 : 5.4;
   function pose(p) {
     const desk = orbit(lat, lon, mix(far(), far() * .96, zoom), place()); if (p <= 0 || !line) return desk;
     const u = clamp((p - .1) / .74), c = cruise(line.path, mix(.02, .985, u), small ? 1.2 : 1); return p < .12 ? between(desk, c, step(0, .12, p)) : c;

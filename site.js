@@ -35,8 +35,10 @@ export function onSight(nodes, run, margin = '0px 0px -18% 0px') { const io = ne
 // Photo credits load when somebody opens them.
 $('footer details')?.addEventListener('toggle', async e => { const box = $('#credits'); if (box.childNodes.length) return; const { credits } = await import('./credits.js');
   box.append('Photographs from Wikimedia Commons, cropped and colour graded. '); credits.forEach(([p, by, lic, f], i) => box.append(el('a', { href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f) }, p), ` by ${by}, ${lic}${i < credits.length - 1 ? '; ' : '. '}`));
-  box.append('Earth and Mars maps by ', el('a', { href: 'https://www.solarsystemscope.com/textures/' }, 'Solar System Scope'), ', CC BY 4.0, based on NASA images.'); }, { once: true });
+  box.append('Earth and Mars maps by ', el('a', { href: 'https://www.solarsystemscope.com/textures/' }, 'Solar System Scope'), ', CC BY 4.0, based on NASA images. The bench, ukulele, lantern and night garden by ', el('a', { href: 'https://polyhaven.com' }, 'Poly Haven'), ', CC0.'); }, { once: true });
 
+// The bot's button folds to its icon while the page moves down, so it never covers what is being read.
+let askFrom = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - askFrom) < 40) return; askButton.classList.toggle('small', y > askFrom && y > innerHeight * .5); askFrom = y; }, { passive: true });
 const askButton = el('button', { type: 'button', className: 'ask', 'aria-expanded': 'false' }, el('i', { 'aria-hidden': 'true' }), el('span', { className: 'long' }, 'Ask the scholarship bot'), el('span', { className: 'short' }, 'Scholarship bot'));
 document.body.append(askButton);
 askButton.addEventListener('click', () => import('./bot.js').then(m => m.toggle(askButton)));

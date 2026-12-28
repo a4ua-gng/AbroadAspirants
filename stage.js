@@ -8,7 +8,7 @@ const P1 = '#C850C0', P5 = '#06B6D4';
 
 // The flight, measured in beats. Clouds close over the picture at each landing and each take-off.
 const HOME = { lat: 28.56, lon: 77.1, air: 'DEL', city: 'Delhi' }, CAIRO = { lat: 30.12, lon: 31.41, air: 'CAI', city: 'Cairo' }, KYOTO = { lat: 34.43, lon: 135.24, air: 'KIX', city: 'Kyoto' }, PUNE = { lat: 18.58, lon: 73.92, air: 'PNQ', city: 'Pune' };
-const legs = [{ from: HOME, to: CAIRO, go: 2.1, land: 3.5, leave: 4.9, photo: 'giza' }, { from: CAIRO, to: KYOTO, go: 4.9, land: 6.4, leave: 7.8, photo: 'japan' }, { from: KYOTO, to: PUNE, go: 7.8, land: 9.1, leave: 10.5, photo: 'pune' }];
+const legs = [{ from: HOME, to: PUNE, go: 2.1, land: 3.5, leave: 4.9, photo: 'pune' }, { from: PUNE, to: KYOTO, go: 4.9, land: 6.4, leave: 7.8, photo: 'japan' }, { from: KYOTO, to: CAIRO, go: 7.8, land: 9.1, leave: 10.5, photo: 'giza' }];
 const END = 12.4;
 
 export async function startStage({ canvas, onFilm, onReady }) {
@@ -23,7 +23,7 @@ export async function startStage({ canvas, onFilm, onReady }) {
   /* ---------- the flight ---------- */
   legs.forEach(l => { l.line = earth.route(l.from, l.to); l.km = km(l.from, l.to); });
   const fan = places.filter(p => p.id !== 'IN').map((p, i) => ({ line: earth.route(HOME, p, { width: .0028, high: .16 }), wait: (i * 7 % 17) / 17 })), dots = places.map(p => earth.dot(p, .05));
-  const suns = [[0, spot(58, -128)], [.9, spot(48, -140)], [1.5, spot(12, -138)], [2.2, spot(16, 8)], [4.8, spot(14, 4)], [4.95, spot(6, 62)], [7.7, spot(4, 58)], [7.9, spot(12, 92)], [10.4, spot(12, 92)], [10.6, spot(18, 28)], [END, spot(18, 24)]];
+  const suns = [[0, spot(58, -128)], [.9, spot(48, -140)], [1.5, spot(12, -138)], [2.2, spot(14, 52)], [4.8, spot(14, 48)], [4.95, spot(6, 78)], [7.7, spot(4, 74)], [7.9, spot(14, 66)], [10.4, spot(14, 24)], [10.6, spot(18, 28)], [END, spot(18, 24)]];
   const light = new T.Vector3();
   function sunAt(t) { let i = suns.findIndex(s => s[0] > t); if (i < 1) i = suns.length - 1; const [a, x] = suns[i - 1], [b, y] = suns[i]; return light.copy(x).lerp(y, step(a, b, t)); }
   const bank = (l, t) => cruise(l.line.path, mix(.03, .97, clamp((t - l.go) / (l.land - l.go))), small ? 1.25 : 1);
@@ -41,7 +41,7 @@ export async function startStage({ canvas, onFilm, onReady }) {
   function renderFlight(t) {
     let thick = 0, show = 0, pic = null, zoom = 1.05, leg = null;
     for (const l of legs) {
-      const near = Math.max(0, 1 - Math.abs(t - l.land) / .3), away = Math.max(0, 1 - Math.abs(t - l.leave) / .26); thick = Math.max(thick, step(0, .86, near), step(0, .86, away));
+      const near = Math.max(0, 1 - Math.abs(t - l.land) / .24), away = Math.max(0, 1 - Math.abs(t - l.leave) / .2); thick = Math.max(thick, step(0, .86, near), step(0, .86, away));
       if (t >= l.land && t < l.leave) { show = 1; pic = photo(l.photo); zoom = 1.24 - .17 * step(l.land, l.land + .8, t) + .3 * step(l.leave - .5, l.leave, t); thick = Math.max(thick, .22 * (1 - step(l.land + .15, l.land + .6, t))); }
       const u = clamp((t - l.go) / (l.land - l.go)), over = t > 10.5 ? 1 - step(11, 11.6, t) : t > l.leave ? .35 : 1; l.line.set(t < l.go - .2 ? 0 : Math.min(1, u * 1.04 + .05 * step(0, .06, u)), over);
       if (t >= l.go - .05 && t < l.leave - .25) leg = { from: l.from, to: l.to, km: l.km, u, landed: t >= l.land, climb: t < l.land ? Math.sin(u * Math.PI) : 0 };

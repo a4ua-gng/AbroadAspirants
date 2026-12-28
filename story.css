@@ -1,0 +1,156 @@
+/* The story in the Black Box. Ten scenes that stay on screen while the page scrolls through them.
+   Only opacity and transform move, and the browser drives them from the scroll itself, so nothing here waits for a script.
+   A browser that cannot do that, or a visitor who asked for less motion, gets the same story as a page to read. */
+.sc{position:relative;color:#fff;background:#0b0713;--gap:clamp(12px,1.4vw,20px)}
+.pin{position:relative;isolation:isolate;overflow:clip;display:grid;gap:clamp(28px,4vw,48px);align-content:center;min-height:86svh;padding:clamp(96px,13vh,130px) var(--gut)}
+.sc .bg{position:absolute;inset:0;z-index:-1}.sc .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.date{font:600 clamp(17px,1.3vw,20px)/1.3 Outfit,sans-serif;color:#ffb98c}
+.beats{display:grid;gap:clamp(40px,6vw,72px)}.beat{display:grid;gap:var(--gap);align-content:center}
+.tell{font-size:clamp(20px,1.7vw,27px);line-height:1.4;color:#e9e2f6;max-width:26em}
+.box .sc h2{font-size:clamp(46px,7.6vw,124px)}.sc h2+p{font-size:clamp(20px,1.7vw,27px);color:#e9e2f6;margin-top:8px}
+.sc blockquote{font:700 clamp(31px,4.3vw,70px)/1.1 Syne,"Segoe UI Emoji",sans-serif;letter-spacing:-.035em;max-width:17em;text-wrap:balance}.sc cite{display:block;font:600 20px/1.3 Outfit,sans-serif;letter-spacing:0;margin-top:20px;color:#ffb98c}.w{display:inline-block}
+/* one message */
+.m{justify-self:start;max-width:min(34em,88%);padding:12px 20px 14px;border-radius:6px 24px 24px 24px;background:#efe9f9;color:#190d2b;font-size:clamp(18px,1.4vw,21px);line-height:1.34;white-space:pre-line;overflow-wrap:anywhere}.m b{display:block;font-size:16px;font-weight:600;color:#8a2f86}
+.m.re{justify-self:end;border-radius:24px 6px 24px 24px;background:#47307a;color:#fff}.m.re b{color:#efc3ff}
+.m.big{font-size:clamp(22px,2.2vw,34px);line-height:1.2;padding:16px 26px 19px;border-radius:7px 30px 30px 30px}.m.big.re{border-radius:30px 7px 30px 30px}
+.m.huge{font:700 clamp(29px,3.9vw,62px)/1.08 Syne,"Segoe UI Emoji",sans-serif;letter-spacing:-.035em;padding:.5em .75em .6em;border-radius:.16em .8em .8em .8em;max-width:min(15.5em,94%)}.m.huge b{font:600 18px/1.3 Outfit,sans-serif;letter-spacing:0;margin-bottom:7px}
+/* 21 May: a wall of questions */
+.sc-first{background:radial-gradient(120% 60% at 50% 0,#ffb066,#c4521d 30%,#3b1230 62%,#0b0713)}.sc-first .date{color:#fff}
+.noise{display:grid;gap:14px}
+.sc-quiet{background:radial-gradient(70% 55% at 50% 108%,#2c1a52,#0b0713)}.sc-quiet .huge{background:#17102a;color:#fff;box-shadow:0 0 0 1.5px #ffffff2e}.sc-quiet .huge b{color:#ffb98c}
+.sc-wish .bg::after,.sc-song .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0710f0,#0d071099 44%,#0d071000 74%),linear-gradient(#0b0713,#0b071300 22%,#0b071300 78%,#0b0713)}.sc-wish .side,.sc-song .side,.sc-leave .side{max-width:min(1000px,72vw)}
+.sc-flood{background:linear-gradient(#0b0713,#5b1a3f 24%,#a83a2a 62%,#ffb98c)}.sc-flood .date{color:#ffe1cb}.rise{display:none}.count{white-space:nowrap;font:800 clamp(84px,18.6vw,340px)/.8 Syne,sans-serif;letter-spacing:-.07em;font-variant-numeric:lining-nums;margin-left:-.05em}
+.sc-faces{background:#ffb98c;color:#2b1108}.sc-faces .date{color:#7c2c0b}.grow{border-radius:30px;overflow:hidden;max-width:560px}.grow img{display:block;width:100%;height:auto}.sc-faces .m{background:#2b1108;color:#ffeadb}.sc-faces .m b{color:#ffb98c}
+.sc-leave{background:#15171a}.sc-leave .bg::after,.sc-miss .bg::after,.sc-alone .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0713,#0b071366 20%,#0b071380 74%,#0b0713)}.grey{filter:grayscale(1) brightness(.72)}.sc-leave .bg img:first-child{display:none}
+.sc-miss .bg img{filter:grayscale(.85) brightness(.42)}
+.sc-alone{background:#070a1c}.sc-alone .bg::after{background:linear-gradient(#0b0713,#070a1c4d 24%,#070a1c80 66%,#070a1c)}.sc-alone .m.huge{background:#eef1ff;color:#0a1040}.win{width:min(300px,56vw)}.win .pane{aspect-ratio:.74}.blind{display:none}
+.did{font:800 clamp(80px,17vw,290px)/.9 Syne,sans-serif;letter-spacing:-.065em;margin-left:-.05em}
+.sc-stayed{background:#0b0713}.box .sc-stayed h2{font-size:clamp(50px,9vw,150px)}.sc-stayed h2 span{display:block}.sc-stayed h2 span+span{margin-top:.24em;color:#ffb066}
+
+@supports (animation-timeline:view()) and (animation-range:contain 1% contain 2%){@media(prefers-reduced-motion:no-preference){
+.sc{view-timeline:--sc block}.pin{position:sticky;top:0;height:100svh;min-height:0;gap:0;padding-block:84px 64px;grid-template-rows:minmax(0,1fr)}
+.sc-first{height:240svh}.sc-quiet{height:420svh}.sc-wish{height:300svh}.sc-flood{height:350svh}.sc-faces{height:250svh}.sc-leave{height:240svh}.sc-song{height:370svh}.sc-miss{height:320svh}.sc-alone{height:540svh}.sc-did{height:310svh}.sc-stayed{height:210svh}
+.date{position:absolute;left:var(--gut);top:clamp(88px,12vh,124px);z-index:2}
+.beats,.pin>.beat,.noise{grid-area:1/1}.beats{gap:0}.beat{grid-area:1/1;align-self:center}
+[data-at]{animation:come linear both,go linear forwards;animation-timeline:--sc}
+.w[data-at]{animation-name:light,none}.date[data-at],.beat[data-at]{animation-name:show,hide}.did{animation:none}.sc-did .beat:last-child{animation-name:grow}.sc-stayed [data-at]{animation-name:come,none}
+@keyframes come{from{opacity:0;transform:translateY(64px) scale(.96)}}
+@keyframes go{to{opacity:0;transform:translateY(-50px)}}
+@keyframes show{from{opacity:0}}@keyframes hide{to{opacity:0;transform:translateY(-44px)}}
+@keyframes light{from{opacity:.16}}@keyframes grow{from{opacity:0;transform:scale(.8)}}
+/* the questions drift past at different speeds and leave the sentence standing */
+.noise{display:block}.noise .m{position:absolute;max-width:min(24em,74vw);animation:drift linear both;animation-timeline:--sc;animation-range:entry 30% contain 46%}
+.noise .m:nth-child(1){left:var(--gut);top:20%;--y:-32svh;font-size:clamp(20px,2vw,30px)}.noise .m:nth-child(2){left:38%;top:35%;--y:-40svh;font-size:clamp(24px,2.7vw,40px)}.noise .m:nth-child(3){right:var(--gut);top:19%;--y:-34svh}.noise .m:nth-child(4){left:9%;top:53%;--y:-44svh}.noise .m:nth-child(5){right:7%;top:62%;--y:-52svh;font-size:clamp(20px,2vw,30px)}.noise .m:nth-child(6){left:26%;top:80%;--y:-56svh}
+@keyframes drift{0%{opacity:0;transform:translateY(46svh)}30%,64%{opacity:1}100%{opacity:0;transform:translateY(var(--y))}}
+/* pictures */
+.sc .bg{inset:-1px}.sc-wish .bg img,.sc-song .bg img{animation:near linear both;animation-timeline:--sc;animation-range:cover}@keyframes near{from{transform:scale(1.02)}to{transform:scale(1.2)}}
+.sc-wish .bg,.sc-alone>.pin>.bg,.sc-miss .bg{animation:dawn linear both;animation-timeline:--sc;animation-range:entry 40% contain 6%}@keyframes dawn{from{opacity:0}}
+.sc-song .bg{animation:wake linear both;animation-timeline:--sc;animation-range:contain 4% contain 30%}@keyframes wake{from{opacity:.12}}
+.bg picture{display:contents}.glow{position:absolute;inset:0;background:radial-gradient(40% 50% at 83% 53%,#ffb0665c,#ffb06600);animation:dawn linear both;animation-timeline:--sc;animation-range:contain 26% contain 50%}
+.sc-leave .bg img:first-child{display:block}.grey{animation:dawn linear both;animation-timeline:--sc;animation-range:contain 16% contain 56%}.sc-leave .bg img{scale:1.12}
+.sc-alone .bg img{animation:pass linear both;animation-timeline:--sc;animation-range:cover;scale:1.16}@keyframes pass{from{transform:translateY(5%)}to{transform:translateY(-5%)}}
+/* 6 June: everybody talks at once */
+.rise{display:block;position:absolute;inset:0;z-index:-1}.rise i{position:absolute;top:100%;width:clamp(90px,13vw,210px);height:clamp(34px,4vw,62px);border-radius:7px 26px 26px 26px;background:#ffe9da;opacity:.2;animation:up linear both;animation-timeline:--sc;animation-range:entry 50% contain 46%}.rise i:nth-child(2n){background:#7b2a68;border-radius:26px 7px 26px 26px;opacity:.55}@keyframes up{to{transform:translateY(var(--up))}}
+.rise i:nth-child(1){left:28%;--up:-147svh}.rise i:nth-child(2){left:59%;--up:-131svh}.rise i:nth-child(3){left:48%;--up:-194svh}.rise i:nth-child(4){left:3%;--up:-224svh}.rise i:nth-child(5){left:1%;--up:-208svh}.rise i:nth-child(6){left:4%;--up:-135svh}.rise i:nth-child(7){left:37%;--up:-293svh}.rise i:nth-child(8){left:9%;--up:-163svh}.rise i:nth-child(9){left:57%;--up:-319svh}.rise i:nth-child(10){left:52%;--up:-200svh}.rise i:nth-child(11){left:90%;--up:-125svh}.rise i:nth-child(12){left:79%;--up:-177svh}.rise i:nth-child(13){left:11%;--up:-140svh}.rise i:nth-child(14){left:26%;--up:-290svh}.rise i:nth-child(15){left:14%;--up:-240svh}.rise i:nth-child(16){left:58%;--up:-195svh}.rise i:nth-child(17){left:49%;--up:-128svh}.rise i:nth-child(18){left:3%;--up:-159svh}.rise i:nth-child(19){left:62%;--up:-207svh}.rise i:nth-child(20){left:27%;--up:-241svh}.rise i:nth-child(21){left:40%;--up:-179svh}.rise i:nth-child(22){left:72%;--up:-265svh}.rise i:nth-child(23){left:20%;--up:-239svh}.rise i:nth-child(24){left:47%;--up:-303svh}.rise i:nth-child(25){left:66%;--up:-177svh}.rise i:nth-child(26){left:90%;--up:-140svh}.rise i:nth-child(27){left:37%;--up:-278svh}.rise i:nth-child(28){left:11%;--up:-220svh}.rise i:nth-child(29){left:1%;--up:-259svh}.rise i:nth-child(30){left:70%;--up:-238svh}.rise i:nth-child(31){left:80%;--up:-182svh}.rise i:nth-child(32){left:63%;--up:-243svh}.rise i:nth-child(33){left:52%;--up:-213svh}.rise i:nth-child(34){left:77%;--up:-318svh}
+/* 15 June: the photograph comes up to you */
+.grow{position:absolute;right:max(var(--gut),7vw);top:9svh;height:82svh;aspect-ratio:.66;max-width:none;animation:near2 linear both;animation-timeline:--sc;animation-range:entry 20% contain 40%}.grow img{height:100%;object-fit:cover}@keyframes near2{from{transform:translate(-30vw,30svh) scale(.24) rotate(-9deg)}}.sc-faces .beat{max-width:min(720px,46vw);justify-self:start}.box .sc-faces h2{font-size:clamp(46px,6.2vw,104px)}
+/* 13 August: the blind goes up */
+.hours .date{font-size:clamp(20px,1.7vw,27px);font-variant-numeric:tabular-nums}.arrive{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,110px)}.win{width:min(400px,46svh)}.blind{display:block;position:absolute;inset:-2% 0 0;z-index:2;background:linear-gradient(#e9e4f3,#cdc5df 92%,#8f86a8 92.6%,#f2eefa 94%,#b3a9ca);animation:blind linear both;animation-timeline:--sc;animation-range:contain 67% contain 84%}@keyframes blind{to{transform:translateY(-94%)}}
+/* the last frame of each scene lets go slowly */
+[data-at="34 48"]{animation-range:contain 34% contain 48%,contain 400% contain 401%}
+[data-at="2 8 32 38"]{animation-range:contain 2% contain 8%,contain 32% contain 38%}
+[data-at="8 16 32 38"]{animation-range:contain 8% contain 16%,contain 32% contain 38%}
+[data-at="38 45 54 60"]{animation-range:contain 38% contain 45%,contain 54% contain 60%}
+[data-at="66 74"]{animation-range:contain 66% contain 74%,contain 400% contain 401%}
+[data-at="80 88"]{animation-range:contain 80% contain 88%,contain 400% contain 401%}
+[data-at="60 66 96 100"]{animation-range:contain 60% contain 66%,contain 96% contain 100%}
+[data-at="14.0 19.3"]{animation-range:contain 14.0% contain 19.3%,contain 400% contain 401%}
+[data-at="17.3 22.7"]{animation-range:contain 17.3% contain 22.7%,contain 400% contain 401%}
+[data-at="20.7 26.0"]{animation-range:contain 20.7% contain 26.0%,contain 400% contain 401%}
+[data-at="24.0 29.3"]{animation-range:contain 24.0% contain 29.3%,contain 400% contain 401%}
+[data-at="27.3 32.7"]{animation-range:contain 27.3% contain 32.7%,contain 400% contain 401%}
+[data-at="30.7 36.0"]{animation-range:contain 30.7% contain 36.0%,contain 400% contain 401%}
+[data-at="34.0 39.3"]{animation-range:contain 34.0% contain 39.3%,contain 400% contain 401%}
+[data-at="37.3 42.7"]{animation-range:contain 37.3% contain 42.7%,contain 400% contain 401%}
+[data-at="40.7 46.0"]{animation-range:contain 40.7% contain 46.0%,contain 400% contain 401%}
+[data-at="44.0 49.3"]{animation-range:contain 44.0% contain 49.3%,contain 400% contain 401%}
+[data-at="47.3 52.7"]{animation-range:contain 47.3% contain 52.7%,contain 400% contain 401%}
+[data-at="50.7 56.0"]{animation-range:contain 50.7% contain 56.0%,contain 400% contain 401%}
+[data-at="54.0 59.3"]{animation-range:contain 54.0% contain 59.3%,contain 400% contain 401%}
+[data-at="57.3 62.7"]{animation-range:contain 57.3% contain 62.7%,contain 400% contain 401%}
+[data-at="60.7 66.0"]{animation-range:contain 60.7% contain 66.0%,contain 400% contain 401%}
+[data-at="64.0 69.3"]{animation-range:contain 64.0% contain 69.3%,contain 400% contain 401%}
+[data-at="67.3 72.7"]{animation-range:contain 67.3% contain 72.7%,contain 400% contain 401%}
+[data-at="70.7 76.0"]{animation-range:contain 70.7% contain 76.0%,contain 400% contain 401%}
+[data-at="74.0 79.3"]{animation-range:contain 74.0% contain 79.3%,contain 400% contain 401%}
+[data-at="77.3 82.7"]{animation-range:contain 77.3% contain 82.7%,contain 400% contain 401%}
+[data-at="80.7 86.0"]{animation-range:contain 80.7% contain 86.0%,contain 400% contain 401%}
+[data-at="4 12"]{animation-range:contain 4% contain 12%,contain 400% contain 401%}
+[data-at="0 4 42 47"]{animation-range:contain 0% contain 4%,contain 42% contain 47%}
+[data-at="47 52"]{animation-range:contain 47% contain 52%,contain 400% contain 401%}
+[data-at="2 14 40 47"]{animation-range:contain 2% contain 14%,contain 40% contain 47%}
+[data-at="54 61"]{animation-range:contain 54% contain 61%,contain 400% contain 401%}
+[data-at="64 70"]{animation-range:contain 64% contain 70%,contain 400% contain 401%}
+[data-at="75 83"]{animation-range:contain 75% contain 83%,contain 400% contain 401%}
+[data-at="48 54"]{animation-range:contain 48% contain 54%,contain 400% contain 401%}
+[data-at="58 68"]{animation-range:contain 58% contain 68%,contain 400% contain 401%}
+[data-at="30 46"]{animation-range:contain 30% contain 46%,contain 400% contain 401%}
+[data-at="6 16"]{animation-range:contain 6% contain 16%,contain 400% contain 401%}
+[data-at="36 50"]{animation-range:contain 36% contain 50%,contain 400% contain 401%}
+[data-at="4 14"]{animation-range:contain 4% contain 14%,contain 400% contain 401%}
+[data-at="0 4 68 72"]{animation-range:contain 0% contain 4%,contain 68% contain 72%}
+[data-at="74 78"]{animation-range:contain 74% contain 78%,contain 400% contain 401%}
+[data-at="2 9 20 26"]{animation-range:contain 2% contain 9%,contain 20% contain 26%}
+[data-at="27 36"]{animation-range:contain 27% contain 36%,contain 400% contain 401%}
+[data-at="48 57"]{animation-range:contain 48% contain 57%,contain 400% contain 401%}
+[data-at="27 32 68 73"]{animation-range:contain 27% contain 32%,contain 68% contain 73%}
+[data-at="75 80"]{animation-range:contain 75% contain 80%,contain 400% contain 401%}
+[data-at="0 4 46 51"]{animation-range:contain 0% contain 4%,contain 46% contain 51%}
+[data-at="52 56"]{animation-range:contain 52% contain 56%,contain 400% contain 401%}
+[data-at="4 13"]{animation-range:contain 4% contain 13%,contain 400% contain 401%}
+[data-at="24 34"]{animation-range:contain 24% contain 34%,contain 400% contain 401%}
+[data-at="3 6 46 51"]{animation-range:contain 3% contain 6%,contain 46% contain 51%}
+[data-at="55.0 58.7"]{animation-range:contain 55.0% contain 58.7%,contain 400% contain 401%}
+[data-at="57.3 61.1"]{animation-range:contain 57.3% contain 61.1%,contain 400% contain 401%}
+[data-at="59.7 63.4"]{animation-range:contain 59.7% contain 63.4%,contain 400% contain 401%}
+[data-at="62.0 65.7"]{animation-range:contain 62.0% contain 65.7%,contain 400% contain 401%}
+[data-at="64.3 68.1"]{animation-range:contain 64.3% contain 68.1%,contain 400% contain 401%}
+[data-at="66.7 70.4"]{animation-range:contain 66.7% contain 70.4%,contain 400% contain 401%}
+[data-at="69.0 72.7"]{animation-range:contain 69.0% contain 72.7%,contain 400% contain 401%}
+[data-at="71.3 75.1"]{animation-range:contain 71.3% contain 75.1%,contain 400% contain 401%}
+[data-at="73.7 77.4"]{animation-range:contain 73.7% contain 77.4%,contain 400% contain 401%}
+[data-at="76.0 79.7"]{animation-range:contain 76.0% contain 79.7%,contain 400% contain 401%}
+[data-at="78.3 82.1"]{animation-range:contain 78.3% contain 82.1%,contain 400% contain 401%}
+[data-at="80.7 84.4"]{animation-range:contain 80.7% contain 84.4%,contain 400% contain 401%}
+[data-at="83.0 86.7"]{animation-range:contain 83.0% contain 86.7%,contain 400% contain 401%}
+[data-at="85.3 89.1"]{animation-range:contain 85.3% contain 89.1%,contain 400% contain 401%}
+[data-at="87.7 91.4"]{animation-range:contain 87.7% contain 91.4%,contain 400% contain 401%}
+[data-at="52 55"]{animation-range:contain 52% contain 55%,contain 400% contain 401%}
+[data-at="0 3 20 22"]{animation-range:contain 0% contain 3%,contain 20% contain 22%}
+[data-at="22 24 42 44"]{animation-range:contain 22% contain 24%,contain 42% contain 44%}
+[data-at="44 46 58 60"]{animation-range:contain 44% contain 46%,contain 58% contain 60%}
+[data-at="66 69"]{animation-range:contain 66% contain 69%,contain 400% contain 401%}
+[data-at="2 7"]{animation-range:contain 2% contain 7%,contain 400% contain 401%}
+[data-at="10 13"]{animation-range:contain 10% contain 13%,contain 400% contain 401%}
+[data-at="14 17"]{animation-range:contain 14% contain 17%,contain 400% contain 401%}
+[data-at="1 4 20 24"]{animation-range:contain 1% contain 4%,contain 20% contain 24%}
+[data-at="24 30"]{animation-range:contain 24% contain 30%,contain 400% contain 401%}
+[data-at="35 39"]{animation-range:contain 35% contain 39%,contain 400% contain 401%}
+[data-at="24 26 42 46"]{animation-range:contain 24% contain 26%,contain 42% contain 46%}
+[data-at="46 52"]{animation-range:contain 46% contain 52%,contain 400% contain 401%}
+[data-at="46 48 57 61"]{animation-range:contain 46% contain 48%,contain 57% contain 61%}
+[data-at="84 91"]{animation-range:contain 84% contain 91%,contain 400% contain 401%}
+[data-at="60 65"]{animation-range:contain 60% contain 65%,contain 400% contain 401%}
+[data-at="0 5 60 64"]{animation-range:contain 0% contain 5%,contain 60% contain 64%}
+[data-at="8 17"]{animation-range:contain 8% contain 17%,contain 400% contain 401%}
+[data-at="30 40"]{animation-range:contain 30% contain 40%,contain 400% contain 401%}
+[data-at="3 7 54 60"]{animation-range:contain 3% contain 7%,contain 54% contain 60%}
+[data-at="62 76"]{animation-range:contain 62% contain 76%,contain 400% contain 401%}
+[data-at="4 20"]{animation-range:contain 4% contain 20%,contain 400% contain 401%}
+[data-at="38 58"]{animation-range:contain 38% contain 58%,contain 400% contain 401%}
+@media(max-width:820px){.pin{padding-block:96px 100px}.date{top:92px}.sc-wish .side,.sc-song .side,.sc-leave .side{max-width:none}.beat{align-self:end}.sc-quiet .beat,.sc-miss .beat,.sc-did .beat,.sc-first .beat{align-self:center}
+.sc-quiet{height:390svh}.sc-alone{height:500svh}
+.grow{inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto;right:0}.sc-faces .pin::after{content:"";position:absolute;inset:40% 0 0;z-index:0;background:linear-gradient(#2b110800,#2b1108e6 60%)}.sc-faces .beat{max-width:none;z-index:1;color:#fff}.sc-faces .date{color:#fff;text-shadow:0 1px 14px #2b1108}.sc-faces .m{background:#ffeadb;color:#2b1108}.sc-faces .m b{color:#a1420f}
+.arrive{grid-template-columns:1fr;gap:24px}.win{width:min(270px,34svh)}.noise .m{max-width:78vw}.noise .m:nth-child(1){top:12%}.noise .m:nth-child(2){left:30%;top:27%}.noise .m:nth-child(3){top:38%}.noise .m:nth-child(4){left:var(--gut);top:51%}.noise .m:nth-child(5){top:67%}.noise .m:nth-child(6){left:var(--gut);top:84%}}
+}}
+@media(max-width:820px){.sc-wish .bg::after,.sc-song .bg::after{background:linear-gradient(#0b0713,#0b071300 24%,#0b071326 44%,#0b0713e6 74%,#0b0713)}.sc-wish .bg img,.sc-song .bg img{object-position:60% 50%}.glow{background:radial-gradient(60% 34% at 75% 47%,#ffb0665c,#ffb06600)}.m.huge{max-width:96%}}

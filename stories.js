@@ -4,7 +4,7 @@ import { people } from './data.js';
 import { stories, hops, shots, other } from './stories-data.js';
 
 const names = who => who.map(w => people[w]).join(', '), src = l => l.real ? `assets/real/${l.real}.webp` : `assets/photo/${l.photo}-m.webp`;
-const LIBRARY = { japan: 'Kyoto' }, whole = ['innovators', 'literati'];
+const LIBRARY = { japan: 'Kyoto, Japan', wing: 'a wing over clouds', bridge: 'Westminster Bridge, London' }, whole = ['innovators', 'literati'];
 const caption = l => l.photo ? `Library photo of ${LIBRARY[l.photo]}` : other.includes(l.real) ? "Out of another member's window" : 'Photo by a member';
 root.classList.add('ready'); const hero = $('.log-top'); const heroEnd = measured(() => hero.offsetHeight - 90); header(y => y < heroEnd());
 
@@ -21,7 +21,7 @@ const letter = ([file, text]) => el('span', { className: 'letter' }, el('img', {
 const trips = stories.map(s => {
   const pics = []; s.log.forEach((l, i) => { l.pic = pics.findIndex(p => src(p) === src(l)); if (l.pic < 0) { l.pic = pics.length; pics.push(l); } });
   const win = pane(null), glass = win.firstChild, cap = el('p', { className: 'cap' }), shade = el('i', { className: 'shade', 'aria-hidden': 'true' });
-  const imgs = pics.map((p, i) => { const n = el('img', { src: src(p), alt: p.real ? shots[p.real] : `${LIBRARY[p.photo]}, Japan`, loading: 'lazy', decoding: 'async' }); if (whole.includes(p.real)) { n.classList.add('whole'); n.style.setProperty('--pic', `url(${new URL(src(p), location.href)})`); } return n; });
+  const imgs = pics.map((p, i) => { const n = el('img', { src: src(p), alt: p.real ? shots[p.real] : `Library photo of ${LIBRARY[p.photo]}`, loading: 'lazy', decoding: 'async' }); if (whole.includes(p.real)) { n.classList.add('whole'); n.style.setProperty('--pic', `url(${new URL(src(p), location.href)})`); } return n; });
   glass.append(...imgs, shade);
   const items = s.log.map(l => el('li', {}, el('time', {}, l.when), el('h3', {}, l.head), l.letter && letter(l.letter), l.lines.map(bubble), l.text && el('p', {}, l.text)));
   const list = el('ol', { className: 'log' }, items), box = el('section', { className: 'trip', id: s.id, style: `--tint:${s.tint}` }, el('div', { className: 'wrap' },
@@ -50,3 +50,7 @@ const lift = $('#lift'), empty = $('#empty'); lift.addEventListener('click', () 
 
 // The trips are written by this script, so a link to one of them has to be followed here.
 const wanted = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (wanted) document.fonts.ready.then(() => setTimeout(() => { const y = wanted.getBoundingClientRect().top + scrollY; scroll.lenis ? scroll.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); }, 120));
+
+/* ---------- everybody, on a globe ---------- */
+// The 3D is only fetched when somebody is on the page and the first screen is done.
+if (!calm && document.createElement('canvas').getContext('webgl2')) { const go = () => import('./crowd.js').then(m => m.startCrowd($('#crowd'))).catch(e => console.warn('The globe did not start.', e)); 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600); }

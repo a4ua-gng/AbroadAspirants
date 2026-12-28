@@ -36,8 +36,17 @@ export class Counter extends DurableObject {
 const SAFE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'", 'cross-origin-resource-policy': 'same-origin', 'strict-transport-security': 'max-age=31536000; includeSubDomains' };
 const json = (data, status = 200) => Response.json(data, { status, headers: SAFE });
 
-const row = o => `[${o.id}] ${o.name} | by ${o.by} | ${land(o.to)} | ${o.level.map(l => LEVEL[l]).join(', ')} | ${o.type}, ${FUND[o.fund]} | ${o.what} | ${o.date ? 'closes ' + o.date : 'date not known'}`;
+const row = o => `[${o.id}] ${o.name} | by ${o.by} | ${land(o.to)} | ${o.level.map(l => LEVEL[l]).join(', ')} | ${o.type}, ${FUND[o.fund]} | ${o.what}${o.note ? '. ' + o.note : ''} | ${o.india === 'yes' ? 'open to Indians' : o.india === 'no' ? 'NOT for Indian citizens' : 'eligibility by country NOT confirmed: tell them to check it'} | ${o.date ? 'closes ' + o.date : 'date not known'}`;
 const cardOf = o => ({ name: o.name, by: o.by, land: land(o.to), fund: FUND[o.fund], url: o.url, date: o.date || null });
+
+// What time of the year it is for somebody who applies. The UCAS date is from the UCAS page, read on 28 December 2026. The rest is the general pattern of the year, not checked for each university.
+export function season(now = new Date()) {
+  const d = now.toISOString().slice(0, 10), m = +d.slice(5, 7);
+  if (d <= '2027-01-13') return 'it is late for courses that start in autumn 2027. Many scholarships and early rounds closed between October and December. Many universities in the United States close their regular round in the first days of January, so a student in class 12 must check each one today. In the UK, UCAS closes on 13 January 2027 at 18:00 UK time for most courses. Say this first to anybody in class 12, and offer a plan B: rolling admissions, later rounds in Europe and Asia, or a gap year. A student in class 11 has until next autumn, and should start tests and essays now.';
+  if (m <= 3) return 'the main rounds for this autumn have closed in the UK and the United States. Later rounds in parts of Europe and Asia may be open. Summer programs close now. A student in class 11 should prepare for next autumn.';
+  if (m <= 7) return 'most rounds for this autumn are over. It is the time to choose universities, take tests and draft essays for the next round, which opens around August.';
+  return 'it is application season. Early rounds in the United States and Oxford, Cambridge and most medicine courses in the UK close in October and November, and many government scholarships close between September and December.';
+}
 
 const rules = (found, to) => `You are the scholarship bot of Abroad Aspirants, a student-run WhatsApp community for studying abroad. The people you talk to are students, many of them aged 13 to 18, many from India. Today is ${new Date().toISOString().slice(0, 10)}.
 
@@ -45,7 +54,11 @@ How to answer:
 - Talk like a sharp, kind older student. Plain words, short sentences, no hype. Usually 60 to 150 words. Use a short list ("- ") only when it helps. Reply in the same language and script as the student's last message: English gets English, Hinglish such as "mujhe masters karna hai" gets Hinglish in Latin letters, Hindi gets Hindi.
 - Think about this student: their level, country, subject, money and timing. If you do not know their level or where they want to go and it changes the answer, still give something useful, then ask one question.
 - When you recommend something from the list, name it and put its number right after the name, like: MEXT Scholarship [1]. Recommend at most 4, best fit first, and say why each one fits this student. Only recommend entries whose level fits them.
-- Use only the list for names of programmes to apply to. If nothing on it fits, say so and explain how to search.
+- Check the time first. Today's date is above. Never say "plenty of time", "you are early" or "no rush". Entries that have closed are not on the list. If an entry says "date not known", say that you do not know whether this year's round is still open, and to check today.
+- The application year: ${season()}
+- Use the money they told you about. If they need full funding, leave out entries that are partly funded or paid, or say clearly that they do not cover everything. A student in class 8 to 11 who wants to go abroad with full funding should hear about school exchanges on the list before degrees, which come later.
+- Never recommend an entry marked "NOT for Indian citizens" to somebody from India.
+- Use only the list for names of programs to apply to. If nothing on it fits, say so and explain how to search.
 - Never state an amount of money, a grade or percentage cut-off, a test score, an acceptance rate or a visa rule with a number in it, even if you think you know it: these change, and yours may be wrong. Say which official page to check instead.
 - Never invent a deadline, a link or an eligibility rule. If the list says "date not known", tell them to check the official page. Do not write any web addresses: the page shows the links under your answer.
 - You may explain general things from your own knowledge: essays, recommendation letters, interviews, tests, visas, budgets, building a profile, the order to do things in. Say when a rule changes from year to year or depends on the university.

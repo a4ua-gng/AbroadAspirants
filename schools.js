@@ -25,7 +25,7 @@ function kinds() { $('#kind .picks')?.remove(); pick('#kind', 'kind', 'radio', g
 function list() {
   const level = chosen('who')[0], [name, test] = groups[level][chosen('kind')[0]], all = open.filter(o => at(level)(o) && test(o)), show = Array.from({ length: Math.min(6, all.length) }, (_, i) => all[(from + i) % all.length]);
   const more = locked.filter(o => at(level)(o) && test(o)).length;
-  $('#found').textContent = `${name}: ${show.length} of ${all.length} shown.${more ? ` ${more} more ${more === 1 ? 'is' : 'are'} in the community.` : ''}`; $('#more').hidden = all.length <= 6;
+  $('#found').textContent = `${name}. Showing ${show.length} of the ${all.length} on this site.${more ? ` Our members track ${more} more, and we can put them in your bulletin.` : ''}`; $('#more').hidden = all.length <= 6;
   $('#notice').replaceChildren(...show.map(o => el('li', {}, el('a', { href: o.url, target: '_blank', rel: 'noopener' }, el('strong', {}, o.name), el('span', {}, `${o.by}. ${o.what}.`), el('b', {}, `${money[o.fund]}. ${o.date ? `Closes ${day(o.date)}` : "This year's dates are on the official page"}`), el('small', {}, o.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))))));
 }
 pick('#who', 'who', 'radio', [['hs', 'In school now'], ['ug', 'Finishing school this year']], kinds); kinds();
@@ -33,9 +33,9 @@ $('#more').addEventListener('click', () => { from += 6; list(); });
 
 /* ---------- the letter ---------- */
 const org = {
-  school: { label: 'School', one: 'our students', help: ['A weekly slot where our students can ask questions', 'A monthly bulletin of opportunities for our notice board', 'Workshops on essays and interviews', 'Contact with alumni of the programmes'] },
+  school: { label: 'School', one: 'our students', help: ['A weekly slot where our students can ask questions', 'A monthly bulletin of opportunities for our notice board', 'Workshops on essays and interviews', 'Contact with alumni of the programs'] },
   club: { label: 'Club or society', one: 'our members', help: ['A shared list of opportunities for our members', 'A joint workshop on essays and interviews', 'A joint event', 'A session with students who have been selected'] },
-  organisation: { label: 'Organisation', one: 'students in your community', help: ['Telling your members about our programme or scholarship', 'An online session where students can ask us questions', 'Feedback from students who applied', 'Places or fee waivers for your members'] },
+  organisation: { label: 'Organisation', one: 'students in your community', help: ['Telling your members about our program or scholarship', 'An online session where students can ask us questions', 'Feedback from students who applied', 'Places or fee waivers for your members'] },
 };
 const who = () => org[chosen('side')[0]], form = $('#ask'), field = n => form.elements[n].value.trim(), blank = text => ({ blank: text });
 function letter() {
@@ -61,12 +61,13 @@ form.addEventListener('input', write); form.addEventListener('submit', e => e.pr
 const say = (b, text) => { const was = b.dataset.was ??= b.textContent; b.textContent = text; $('#said').textContent = text; setTimeout(() => { b.textContent = was; }, 1800); };
 $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(asText()); say(b, 'Copied'); } catch { say(b, 'The browser blocked copying'); } });
 const paper = kind => { root.dataset.print = kind; print(); }; addEventListener('afterprint', () => { delete root.dataset.print; });
-$('#print').addEventListener('click', () => paper('letter')); $('#print-list').addEventListener('click', () => paper('list'));
+$('#print').addEventListener('click', () => paper('letter')); $('#print-list').addEventListener('click', () => paper('list')); $('#print-sheet').addEventListener('click', () => paper('sheet'));
 
 /* ---------- questions ---------- */
 $('#qa').append(...[
   ['Who runs it?', `Students. ${people.harsh} and ${people.arish} founded it. ${people.sahas}, ${people.nawaz} and ${people.kunjal} are admins, and the admins moderate the groups.`],
   ['Can a stranger message my students?', 'The rule is that nobody messages a member privately unless both agreed to it in the group first. Nobody may share another person\'s details or pictures without consent. If someone breaks a rule, a student can tell any admin.'],
+  ['Who moderates the group?', 'Students do. That is why we ask each school to name one teacher, and why parents should know before a younger student joins. Your students can also use this website and the bulletin without joining.'],
   ['Will other people see their phone numbers?', 'In a WhatsApp group, members can see each other\'s numbers. A student who does not want that can use this website and the bulletin you receive, without joining and without sharing anything.'],
   ['How old do they have to be?', 'WhatsApp asks its users to be at least 13. We suggest that parents know before a younger student joins.'],
   ['Are the opportunities real?', 'Every one links to the organiser\'s own page. Dates, fees and rules change each year, so students should read the official page before they apply, and never pay anybody who promises them a place.'],
