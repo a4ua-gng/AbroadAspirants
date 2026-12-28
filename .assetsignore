@@ -1,0 +1,11 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+wrangler.jsonc
+README.md
+.assetsignore
+.gitignore
+worker
+worker/**
+node_modules

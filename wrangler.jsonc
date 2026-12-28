@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema/",
+  "name": "abroad-aspirants-preview",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "abroadaspirant.in", "custom_domain": true },
+    { "pattern": "www.abroadaspirant.in", "custom_domain": true }
+  ],
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  // How fast one visitor, and everyone together, can ask the bot.
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "34301", "simple": { "limit": 8, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "34302", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Counts the answers each day so the bot stays inside the free allowance.
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}
