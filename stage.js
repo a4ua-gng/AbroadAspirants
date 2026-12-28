@@ -58,7 +58,7 @@ export async function startStage({ canvas, onFilm, onReady }) {
   let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
   const quiet = () => new Promise(ok => { (function look() { inView(spots.hall, 1) || performance.now() - moved > 260 ? requestAnimationFrame(() => setTimeout(ok)) : setTimeout(look, 80); })(); });
   async function buildHall() {
-    const scene = new T.Scene(), eye = new T.PerspectiveCamera(50, 1, .05, 80), shown = [...wins.filter(w => w.photo || w.real), { empty: true }], gap = 4.1, end = -(shown.length * gap + 7.6);
+    const scene = new T.Scene(), eye = new T.PerspectiveCamera(50, 1, .05, 80), shown = [...wins.filter(w => w.photo || w.real), { empty: true }], gap = 4.1, end = -(shown.length * gap + 9.8);
     scene.background = new T.Color('#07050f'); scene.fog = new T.Fog('#07050f', 6, 25); scene.environment = env; scene.environmentIntensity = .3;
     const things = new T.Group(); scene.add(things);
     const loader = new T.TextureLoader();
@@ -74,7 +74,7 @@ export async function startStage({ canvas, onFilm, onReady }) {
     const gold = new T.MeshPhysicalMaterial({ color: '#c9bfe6', metalness: 1, roughness: .22, envMapIntensity: 3.2 });
     const w = 2.3, h = 1.62, frames = [];
     const hang = (win, i) => {
-      const s = i % 2 ? 1 : -1, f = new T.Group(); f.position.set(s * 1.72, 1.78, -(i * gap + 4.2)); f.rotation.y = -s * .62;
+      const s = i % 2 ? 1 : -1, f = new T.Group(); f.position.set(s * 1.72, 1.78, -(i * gap + 6.4)); f.rotation.y = -s * .62;
       f.add(new T.Mesh(new T.BoxGeometry(w + .1, h + .1, .07), gold));
       const c = document.createElement('canvas'), q = c.getContext('2d', { willReadFrequently: true }); c.width = small ? 768 : 1152; c.height = Math.round(c.width * h / w); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.version = 0;
       const art = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, toneMapped: false })); art.position.z = .038; f.add(art);

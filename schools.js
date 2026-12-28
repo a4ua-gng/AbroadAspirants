@@ -26,7 +26,7 @@ function list() {
   const level = chosen('who')[0], [name, test] = groups[level][chosen('kind')[0]], all = open.filter(o => at(level)(o) && test(o)), show = Array.from({ length: Math.min(6, all.length) }, (_, i) => all[(from + i) % all.length]);
   const more = locked.filter(o => at(level)(o) && test(o)).length;
   $('#found').textContent = `${name}. Showing ${show.length} of the ${all.length} on this site.${more ? ` Our members track ${more} more, and we can put them in your bulletin.` : ''}`; $('#more').hidden = all.length <= 6;
-  $('#notice').replaceChildren(...show.map(o => el('li', {}, el('a', { href: o.url, target: '_blank', rel: 'noopener' }, el('strong', {}, o.name), el('span', {}, `${o.by}. ${o.what}.`), el('b', {}, `${money[o.fund]}. ${o.date ? `Closes ${day(o.date)}` : "This year's dates are on the official page"}`), el('small', {}, o.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))))));
+  $('#notice').replaceChildren(...show.map(o => el('li', {}, el('a', { href: o.url, target: '_blank', rel: 'noopener' }, el('strong', {}, o.name), el('span', {}, `${o.by}. ${o.what}.`), el('em', {}, `${o.india === 'yes' ? 'Open to students from India' : o.india === 'no' ? 'Not for Indian citizens' : o.type === 'course' ? 'Open to anybody' : 'Check which countries can apply'}.${o.note ? ` ${o.note}.` : ''}`), el('b', {}, `${money[o.fund]}. ${o.date ? `Closes ${day(o.date)}` : "This year's dates are on the official page"}`), el('small', {}, o.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))))));
 }
 pick('#who', 'who', 'radio', [['hs', 'In school now'], ['ug', 'Finishing school this year']], kinds); kinds();
 $('#more').addEventListener('click', () => { from += 6; list(); });

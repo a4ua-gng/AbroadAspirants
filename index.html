@@ -54,17 +54,30 @@
     <div class="film-view">
       <div class="say say-hero" data-photo="clouds" data-on="-1,-1,.35,.8">
         <h1><span>Study abroad.</span> <span>Not alone.</span></h1>
-        <p>A free WhatsApp community run by students, with members in 28 countries. We came for scholarships, exchanges and competitions. We stayed for each other.</p>
+        <p>A WhatsApp community run by students, with members in 28 countries. Scholarships, exchanges and competitions, and the friends who help you apply. All of it is free for students.</p>
         <div class="acts"><a class="btn" data-join href="#join"><svg aria-hidden="true"><use href="#wa"/></svg>Join on WhatsApp</a><a class="link" href="fly">Pick a destination</a></div>
       </div>
       <div class="say" data-photo="wing" data-on="1.05,1.3,1.85,2.1"><h2>It starts with a message.</h2><p>8 June 2026, 8:51 PM. The plane tickets are here, and nobody in the chat has met yet.</p><ul class="pings" id="pings"></ul></div>
-      <div class="say" data-photo="pune" data-on="3.95,4.2,4.45,4.7"><h2>A week later we met.</h2><p>Five of us spent a week in Pune at AFS Global STEM Innovators. We arrived as usernames and cried on the way home.</p><div class="acts"><a class="link" href="stories#pune">Read the Pune log</a></div></div>
+      <div class="say" data-photo="pune" data-on="3.95,4.2,4.45,4.7"><h2>A week later we met.</h2><p>Some of us spent a week in Pune at AFS Global STEM Innovators. We arrived as usernames and cried on the way home.</p><div class="acts"><a class="link" href="stories#pune">Read the Pune log</a></div></div>
       <div class="say" data-photo="japan" data-on="6.85,7.1,7.35,7.6"><h2>Then came Japan.</h2><p>Five members are Asia Kakehashi Project finalists and scholars for 2026. A 2025 scholar is in the chat with them.</p><div class="acts"><a class="link" href="stories#japan">Read the Japan log</a></div></div>
       <div class="say" data-photo="giza" data-on="9.55,9.8,10.05,10.3"><h2>R. went to Egypt. We all watched.</h2><p>R. built a project for a Hack Club event and won a fully funded trip. It was a night flight, alone, so the chat stayed up too.</p><div class="acts"><a class="link" href="stories#egypt">Read the Egypt log</a></div></div>
       <div class="say say-end" data-photo="clouds" data-on="11.35,11.75,99,99"><h2>Where do you want to go?</h2><p id="count">Pick a country. We find where you are, print your ticket and fly you there.</p>
         <form class="dest" action="fly"><label class="sr" for="to">Destination</label><input id="to" name="to" type="text" list="dests" placeholder="Japan" autocomplete="off" required><button class="btn" type="submit">Print my ticket</button><datalist id="dests"></datalist></form>
         <p class="quick" id="quick"></p></div>
       <div class="hud" id="hud" aria-hidden="true"><b id="hud-from"></b><span class="track"><i id="hud-bar"></i></span><b id="hud-to"></b><span id="hud-phase"></span><span id="hud-alt"></span></div>
+    </div>
+  </section>
+
+  <section class="fare" id="free">
+    <div class="wrap">
+      <div><h2>Free for every student.</h2><p>That is why this community exists. Good information about going abroad is often sold. Here nobody pays, so everybody starts from the same page.</p><p class="fine">Some programs charge a fee of their own. Their page will say so. We never do.</p></div>
+      <table><caption>Your fare</caption><tbody>
+        <tr><th scope="row"><a href="fly">460 opportunities in 52 countries</a><small>105 are open to read here, the rest are free in the group</small></th><td>0</td></tr>
+        <tr><th scope="row"><a href="scholarships">Scholarship and program guides</a></th><td>0</td></tr>
+        <tr><th scope="row"><a href="templates">Letter and essay templates</a></th><td>0</td></tr>
+        <tr><th scope="row">Feedback from members who applied</th><td>0</td></tr>
+        <tr><th scope="row">The scholarship bot</th><td>0</td></tr>
+      </tbody><tfoot><tr><th scope="row">Total</th><td>0</td></tr></tfoot></table>
     </div>
   </section>
 
@@ -79,7 +92,6 @@
       <p class="rule">Nobody may message you privately unless you agree in the group first. That is a community rule.</p>
     </div>
   </section>
-
   <section class="tease" id="lore">
     <div class="wrap">
       <div class="head"><h2>The Black Box</h2><div><p id="tease-line"></p><a class="btn" href="lore">Open the black box</a></div></div>
@@ -107,10 +119,10 @@
   </section>
 
   <section class="hall" id="fame" data-scene="hall">
-    <div class="hall-view"><div class="hall-say"><h2>Hall of Fame</h2><p>Every frame is something a member won. Walk to the last one. It is empty for now.</p></div></div>
+    <div class="hall-view"><div class="hall-say"><h2>Hall of Fame</h2><p>Prizes, places and plane tickets, by people in the same group chat. Walk to the last frame. It is empty for now.</p></div></div>
   </section>
   <section class="roll" aria-label="Every win">
-    <div class="wrap"><div class="head"><h2>Arrivals: who got what</h2><div><p>The trips have a flight log, with the photos and messages members sent on the way.</p><a class="btn" href="stories">Read the flight logs</a></div></div><ol id="roll"></ol></div>
+    <div class="wrap"><div class="head"><h2>Arrivals: who got what</h2><div><p>The trips have a flight log, with the photos and messages members sent on the way. In the hall, pictures of cities are library photos.</p><a class="btn" href="stories">Read the flight logs</a></div></div><div class="tally" id="tally" role="group" aria-label="Show"></div><ol id="roll"></ol></div>
   </section>
 
   <section class="reviews light" id="reviews">
@@ -140,7 +152,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-say"><a class="brand" href="./"><img src="assets/brand/logo-180.png" width="165" height="180" alt=""><span>Abroad Aspirants</span></a><p>One community. Endless opportunities. Worldwide impact.</p></div>
+    <div class="foot-say"><a class="brand" href="./"><img src="assets/brand/logo-180.png" width="165" height="180" alt=""><span>Abroad Aspirants</span></a><p>One community. Endless opportunities. Worldwide impact. Free for every student.</p></div>
     <nav class="social" aria-label="Follow us"><a href="https://www.instagram.com/abroadaspirants__/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg><span><b>Instagram</b>@abroadaspirants__</span></a><a href="https://chat.whatsapp.com/Ids6JnoyoYY4f7yQ2eGI9h" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span><b>WhatsApp</b>Join the community</span></a><a href="mailto:abroadaspirants343@gmail.com"><svg aria-hidden="true"><use href="#at"/></svg><span><b>Email</b>abroadaspirants343@gmail.com</span></a></nav>
     <nav class="site" aria-label="Footer"><a href="fly">Fly</a><a href="stories">Flight logs</a><a href="lore">The Black Box</a><a href="scholarships">Scholarships</a><a href="high-school-programs">High school programs</a><a href="study-abroad-after-12th">After class 12</a><a href="templates">Templates</a><a href="about">About and privacy</a><a href="schools">Schools and partners</a><a href="#home">Back to top</a></nav>
     <details><summary>Photo credits</summary><p id="credits"></p></details>

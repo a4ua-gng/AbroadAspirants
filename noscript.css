@@ -1,1 +1,1 @@
-.preface{display:none}.film-view .say,.hall-say{opacity:1!important;visibility:visible!important}.no-js{padding:140px 24px;color:#fff}
+.preface{display:none}.film,.hall{height:auto}.film-view,.hall-view{position:static;height:auto;min-height:0;overflow:visible}.film-view .say,.hall-say{position:static;transform:none;opacity:1!important;visibility:visible!important;padding:60px var(--gut);width:auto}.hud,.menu{display:none}.log li{opacity:1;min-height:0}.no-js{padding:140px 24px;color:#fff}

@@ -7,3 +7,5 @@ export const crowd = [
   ['Japan', 1, 36.4, 138.4], ['Laos', 1, 19.2, 102.6], ['Malaysia', 1, 4, 102.2], ['Maldives', 1, 3.6, 73.4], ['Nepal', 1, 28.3, 84], ['Nigeria', 1, 9.2, 8.2], ['Philippines', 1, 12.6, 122.4],
   ['Portugal', 1, 39.6, -8.1], ['Russia', 1, 58.6, 56.2], ['Rwanda', 1, -2, 29.9], ['Serbia', 1, 44.1, 20.8], ['Sweden', 1, 61.4, 15.2], ['Turkmenistan', 1, 39.2, 59.2], ['United Arab Emirates', 1, 23.9, 54.3], ['Zambia', 1, -13.8, 27.9],
 ];
+// Where the wins in data.js come from: the country that runs the program or where it took place.
+export const lands = [['Egypt', 26.8, 30.8], ['Japan', 36.4, 138.4], ['India', 22.6, 79.2], ['United States', 39.6, -98.4], ['United Kingdom', 53, -1.6], ['South Korea', 36.4, 127.9], ['Australia', -25.4, 134.2], ['Malaysia', 4, 102.2], ['Uzbekistan', 41.2, 64.4]];

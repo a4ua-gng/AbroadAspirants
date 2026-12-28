@@ -16,8 +16,8 @@ export const scroll = { lenis: null };
 if (!calm) import('./assets/vendor/lenis.js').then(({ default: Lenis }) => { scroll.lenis = new Lenis({ lerp: .075, wheelMultiplier: .8, anchors: true, autoRaf: true, prevent: n => !!n.closest?.('.bot,.deck-card'), virtualScroll: e => Math.abs(e.deltaX) <= Math.abs(e.deltaY) }); });
 
 const top = $('.top'), nav = $('#nav'), menu = $('.menu'); let lastY = scrollY;
-function setMenu(open) { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); open ? scroll.lenis?.stop() : scroll.lenis?.start(); }
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+function setMenu(open) { nav.classList.toggle('open', open); $$('main,footer,.ask').forEach(n => { n.inert = open; }); menu.setAttribute('aria-expanded', String(open)); open ? scroll.lenis?.stop() : scroll.lenis?.start(); }
+menu.addEventListener('click', () => { const open = !nav.classList.contains('open'); setMenu(open); if (open) nav.querySelector('a').focus({ preventScroll: true }); });
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
 // Remembers a measurement and takes it again only when the page changes size. Asking the browser for sizes while it scrolls costs frames.

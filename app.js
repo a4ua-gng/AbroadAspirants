@@ -18,9 +18,9 @@ const short = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: '2-
 const rows = [...deadlines, ...locked.filter(o => o.date).map(o => ({ date: o.date, hidden: o }))].filter(d => left(d.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
 $('#deadlines').append(...rows.map((d, i) => {
   const n = left(d.date), status = n ? `${n} ${n === 1 ? 'day' : 'days'}` : 'Today', where = d.hidden && places.find(p => p.id === d.hidden.to)?.name;
-  return el(d.hidden ? 'div' : 'a', d.hidden ? { className: 'row shut', role: 'row' } : { className: 'row', role: 'row', href: d.url, target: '_blank', rel: 'noopener' },
+  return el('div', { className: d.hidden ? 'row shut' : 'row', role: 'row' },
     el('span', { className: 'when', role: 'cell' }, el('span', { className: 'sr' }, day(d.date)), flap(short(d.date), i)),
-    d.hidden ? el('span', { className: 'what', role: 'cell' }, el('strong', { className: 'blur', 'aria-hidden': 'true' }, 'x'.repeat(Math.min(22, d.hidden.len))), el('small', {}, `${where || 'Open from anywhere'}. Named in the group.`)) : el('span', { className: 'what', role: 'cell' }, el('strong', {}, d.name), el('small', {}, `${d.by}. ${d.what}.`)),
+    d.hidden ? el('span', { className: 'what', role: 'cell' }, el('strong', { className: 'blur', 'aria-hidden': 'true' }, 'x'.repeat(Math.min(22, d.hidden.len))), el('small', {}, `${where || 'Open from anywhere'}. Named in the group.`)) : el('span', { className: 'what', role: 'cell' }, el('strong', {}, el('a', { href: d.url, target: '_blank', rel: 'noopener' }, d.name)), el('small', {}, `${d.by}. ${d.what}.`)),
     el('span', { className: 'cost', role: 'cell' }, d.hidden ? 'In the group' : d.cost), el('span', { className: `left${n < 8 ? ' soon' : ''}`, role: 'cell' }, el('span', { className: 'sr' }, status), flap(status.toUpperCase(), i)));
 }));
 if (!rows.length) $('#deadlines').append(el('p', { className: 'none' }, 'No dated deadlines right now. New ones go up in the group first.'));
@@ -29,8 +29,12 @@ $('#yearly').append(...yearly.map(([n, w, url]) => el('li', {}, el('a', { href: 
 $('#templates').append(...documents.map(d => { const b = el('button', { type: 'button', title: d.desc }, d.short); b.setAttribute('aria-label', `Copy the ${d.title} template`);
   b.addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(d.text); } catch { ok = false; } b.textContent = ok ? 'Copied' : 'Copy blocked'; $('#copied').textContent = ok ? `${d.title} copied` : 'The browser blocked copying'; setTimeout(() => { b.textContent = d.short; }, 1600); });
   return el('li', {}, b); }));
-$('#roll').append(...wins.map(w => { const inside = [el('strong', {}, w.place), el('span', {}, w.what, el('br'), el('em', {}, w.detail)), el('b', {}, names(w.who), w.story && el('i', {}, 'Read the log'))]; return el('li', {}, w.story ? el('a', { href: `stories#${w.story}` }, inside) : el('div', {}, inside)); }),
-  el('li', { className: 'yours' }, el('a', { href: 'fly' }, el('strong', {}, 'You'), el('span', {}, 'You can be here next', el('br'), el('em', {}, 'Pick a destination and start')), el('b', {}, 'Your name'))));
+const rows24 = wins.map(w => { const inside = [el('strong', {}, w.place), el('span', {}, w.what, el('br'), el('em', {}, w.detail)), el('b', {}, names(w.who), w.story && el('i', {}, 'Read the log'))]; const li = el('li', {}, w.story ? el('a', { href: `stories#${w.story}` }, inside) : el('div', {}, inside)); li.dataset.kind = w.kind; return li; });
+$('#roll').append(...rows24, el('li', { className: 'yours' }, el('a', { href: 'fly' }, el('strong', {}, 'You'), el('span', {}, 'You can be here next', el('br'), el('em', {}, 'Pick a destination and start')), el('b', {}, 'Your name'))));
+// The counts are the filter: press one to see only those.
+const KINDS = [['all', 'results so far'], ['went', 'went there'], ['won', 'won a prize'], ['next', 'got in or got through']];
+$('#tally').append(...KINDS.map(([k, label]) => { const n = k === 'all' ? wins.length : wins.filter(w => w.kind === k).length, b = el('button', { type: 'button' }, el('b', {}, String(n)), ` ${label}`); b.setAttribute('aria-pressed', String(k === 'all'));
+  b.addEventListener('click', () => { $$('#tally button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); const list = $('#roll'), show = () => rows24.forEach(r => { r.hidden = k !== 'all' && r.dataset.kind !== k; }); if (calm) show(); else { list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' }).finished.then(a => { show(); a.cancel(); list.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.25,1)' }); }); } }); return b; }));
 $('#quotes').append(...reviews.map(([who, text, emoji], i) => el('li', {}, Object.assign(el('span', { className: 'ava', style: `--i:${i}` }, people[who][0]), { title: people[who] }), el('div', { className: 'bub' }, el('p', {}, text), el('span', { className: 'em', 'aria-hidden': 'true' }, emoji)))));
 $('#pings').append(...chats[0].messages.slice(0, 4).map(([who, text, time], i) => el('li', { style: `--i:${i}` }, el('b', {}, people[who]), text, el('time', {}, time))));
 $('#tease-line').textContent = 'Our own lore: how strangers in a group chat became friends, and what they said on the way. Everyone can come in.';
@@ -49,7 +53,7 @@ $('#team-list').append(...team.map((m, i) => el('li', { style: `--i:${i}` }, el(
 const hallSay = $('.hall-say'), hallEl = $('.hall'), filmEl = $('.film'), says = $$('.say').map(n => ({ n, on: n.dataset.on.split(',').map(Number) })), hud = $('#hud'), bar = $('#hud-bar');
 const spans = measured(() => ({ film: filmEl.offsetTop + filmEl.offsetHeight, hall: hallEl.offsetTop, end: hallEl.offsetTop + hallEl.offsetHeight }));
 header(y => { const s = spans(); return y < innerHeight * .4 || y < s.film - innerHeight || (y > s.hall - 80 && y < s.end - innerHeight); });
-addEventListener('scroll', () => { if (!root.classList.contains('still')) hallSay.style.opacity = 1 - step(.15, .85, (scrollY - spans().hall) / innerHeight); }, { passive: true });
+addEventListener('scroll', () => { if (!root.classList.contains('still')) hallSay.style.opacity = 1 - step(0, .32, (scrollY - spans().hall) / innerHeight); }, { passive: true });
 says.forEach(({ n }) => n.style.setProperty('--photo', `url(${new URL(`assets/photo/${n.dataset.photo}.webp`, location.href)})`));
 
 let hudKey = '';

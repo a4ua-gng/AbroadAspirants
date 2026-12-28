@@ -43,14 +43,22 @@ function read() { queued = false; const line = scrollY + innerHeight * (innerWid
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } }; addEventListener('scroll', ask, { passive: true }); new ResizeObserver(survey).observe(document.body); survey();
 
 /* ---------- the short hops ---------- */
-$('#hops').replaceChildren(...hops.map(h => el('li', {}, el('span', { className: 'stub' }, people[h.who]), el('h3', {}, h.place), el('p', {}, `${h.what}.`), h.letter && letter(h.letter), h.line && bubble([h.who, h.line]))));
+$('#hops').replaceChildren(...hops.map(h => el('li', { className: h.pic ? 'has-pic' : '' }, h.pic && el('img', { className: 'hop-pic', src: `assets/photo/${h.pic}-m.webp`, alt: '', loading: 'lazy', decoding: 'async' }), el('span', { className: 'stub' }, people[h.who]), el('h3', {}, h.place), el('p', {}, `${h.what}.`), h.letter && letter(h.letter), h.line && bubble([h.who, h.line]))));
 
 /* ---------- the empty window ---------- */
 const lift = $('#lift'), empty = $('#empty'); lift.addEventListener('click', () => { const up = empty.classList.toggle('up'); lift.setAttribute('aria-pressed', String(up)); lift.textContent = up ? 'Lower the shade' : 'Raise the shade'; });
 
-// The trips are written by this script, so a link to one of them has to be followed here.
-const wanted = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (wanted) document.fonts.ready.then(() => setTimeout(() => { const y = wanted.getBoundingClientRect().top + scrollY; scroll.lenis ? scroll.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); }, 120));
-
 /* ---------- everybody, on a globe ---------- */
-// The 3D is only fetched when somebody is on the page and the first screen is done.
-if (!calm && document.createElement('canvas').getContext('webgl2')) { const go = () => import('./crowd.js').then(m => m.startCrowd($('#crowd'))).catch(e => console.warn('The globe did not start.', e)); 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600); }
+// The section takes its full height at once, so nothing below it moves when the 3D is ready. A phone on its side is too low for it and gets the picture and the words.
+const people3d = $('.crowd'), tests = document.createElement('canvas'), can = !calm && innerHeight >= 560 && tests.getContext('webgl2');
+if (can) {
+  tests.width = tests.height = 1; can.getExtension('WEBGL_lose_context')?.loseContext(); people3d.classList.add('live'); const stages = $$('.crowd-say'), at = measured(() => { const r = people3d.getBoundingClientRect(); return { top: r.top + scrollY, run: Math.max(1, r.height - innerHeight) }; });
+  // Until the globe is there, the words still follow the scroll.
+  const words = () => { const p = (scrollY - at().top) / at().run, s = p < .25 ? 0 : p < .48 ? 1 : p < .82 ? 2 : 3; stages.forEach((n, i) => { n.classList.toggle('on', i === s); n.inert = i !== s; }); }; $('.land-card').classList.add('on'); addEventListener('scroll', words, { passive: true }); words(); document.addEventListener('globe', () => removeEventListener('scroll', words), { once: true });
+  // The 3D is only fetched when somebody is on the page and the first screen is done.
+  const go = () => import('./crowd.js').then(m => m.startCrowd($('#crowd'))).catch(e => console.warn('The globe did not start.', e)); 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600);
+}
+
+// The trips are written by this script, so a link to one of them has to be followed here. Somebody who reloads or comes back keeps their place.
+const kept = ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type), wanted = !kept && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (wanted) document.fonts.ready.then(() => setTimeout(() => { const y = wanted.getBoundingClientRect().top + scrollY; scroll.lenis ? scroll.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); }, 120));

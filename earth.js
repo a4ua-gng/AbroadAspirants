@@ -92,7 +92,7 @@ export function makeEarth(renderer, { small }) {
     const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { head: { value: 0 }, alpha: { value: 1 }, time, tone: { value: tone } },
       vertexShader: 'varying float u; void main(){ u = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: `uniform float head, alpha, time, tone; varying float u; void main(){ if (u > head) discard; float tip = exp(-(head - u) * 26.) * smoothstep(0., .12, head), ends = smoothstep(0., .05, u) * smoothstep(0., .014, head - u), run = pow(.5 + .5 * sin(u * 34. - time * 2.4), 6.);
-        vec3 c = mix(mix(vec3(.78, .31, .78), vec3(.55, .42, 1.), smoothstep(0., .5, u)), vec3(.1, .8, .95), smoothstep(.45, 1., fract(u + tone * .0) )); gl_FragColor = vec4(c * (.75 + run * .5) + vec3(1.) * tip * .9, alpha * ends * (.8 + tip)); }` });
+        vec3 c = mix(mix(vec3(.78, .31, .78), vec3(.55, .42, 1.), smoothstep(0., .5, u)), vec3(.1, .8, .95), smoothstep(.45, 1., u)); c = mix(c, vec3(1., .66, .16), tone); gl_FragColor = vec4(c * (.75 + run * .5) + vec3(1.) * tip * .9, alpha * ends * (.8 + tip)); }` });
     const mesh = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 110, width, 6), mat); mesh.renderOrder = 3; scene.add(mesh);
     return { path, mesh, set(head, alpha = 1) { mat.uniforms.head.value = head; mat.uniforms.alpha.value = alpha; mesh.visible = head > 0 && alpha > .01; }, drop() { scene.remove(mesh); mesh.geometry.dispose(); mat.dispose(); } };
   }

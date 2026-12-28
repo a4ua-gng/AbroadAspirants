@@ -20,7 +20,7 @@ export const stories = [
       { when: '17 October, 9:44 PM', head: 'The connecting flight', real: 'lights', lines: [['m28', 'I had such a awesome time in Delhi today hosting Hack day teens delhi!!']], text: 'Two months later, R. helps run a hackathon day for teenagers in Delhi.' },
     ], next: ['Try Hack Club', 'https://hackclub.com/'] },
   { id: 'pune', from: 'CHAT', to: 'PNQ', city: 'Pune', title: 'The week the usernames got faces', who: ['harsh', 'm42', 'm43', 'm3'], what: 'AFS Global STEM Innovators', status: 'Landed', tint: '#1b7f86',
-    intro: 'Five people from the chat were picked for the India cohort of AFS Global STEM Innovators. They had talked every day for weeks and had never been in the same room.',
+    intro: 'People from the chat were picked for the India cohort of AFS Global STEM Innovators. They had talked every day for weeks and had never been in the same room.',
     log: [
       { when: '13 June, 10:18 AM', head: 'Two days to go', real: 'corridor', lines: [['harsh', 'wait we are meeting up day after tmrw damn']], text: '' },
       { when: '17 June, 8:25 PM', head: 'Class by day', real: 'innovators', lines: [], text: 'Talks, projects and a model G20, on a university campus in the hills outside Pune.' },
@@ -38,7 +38,7 @@ export const stories = [
       { when: '1 September, 8:38 AM', head: 'Arrival', real: 'brick', lines: [['m36', 'BHAI THIS IS LITERAL HOGWARTS WITH INDIAN ARCHITECTURE']], text: '' },
       { when: '1 September, 5:12 PM', head: 'The signature', real: 'daly', lines: [['m36', 'I GOT MY BOOK SIGNED BY THE AUTHOR HERSELF OML']], text: 'The building lights up after dark. The capital letters stay on.' },
     ] },
-  { id: 'japan', from: 'DEL', to: 'HND', city: 'Japan', title: 'One semester, and a lot of rejection emails', who: ['m5', 'm1', 'm39', 'm7', 'm12'], what: 'Asia Kakehashi Project', status: 'Landed', tint: '#b8407f',
+  { id: 'japan', from: 'DEL', to: 'HND', city: 'Japan', title: 'One semester, and a lot of rejection emails', who: ['m5', 'm1', 'm39', 'm7', 'm12'], what: 'Asia Kakehashi Project', status: 'Departed', tint: '#b8407f',
     intro: 'The Asia Kakehashi Project sends high school students to live with a family in Japan and go to a Japanese school. Five members are finalists and scholars for 2026. Many more applied and did not get it.',
     log: [
       { when: '1 July, 6:13 PM', head: 'Hello, I am going to Japan', photo: 'japan', lines: [['m1', "This year I'll be going to Japan for a semester."], ['m24', 'WE ARE GETTING VLOGS FROM JAPAN AND EGYPT']], text: 'A new member introduces themselves. The chat does the rest.' },
@@ -66,13 +66,18 @@ export const shots = {
 };
 export const other = ['dusk', 'lake', 'palace', 'peaks', 'sea'];
 // Shorter hops. One card each.
+// `pic` is a library photograph of the place, except where `real` names a member's own photograph.
 export const hops = [
-  { who: 'm33', place: 'Harvard MUN', what: 'Rising Star award, representing Peru', line: 'I was expecting the Best Delegate but the USA took it all😭' },
+  { who: 'm33', place: 'Harvard MUN', what: 'Rising Star award, representing Peru', pic: 'boston', line: 'I was expecting the Best Delegate but the USA took it all😭' },
+  { who: 'm38', place: 'Myongji University', what: 'Eight weeks of online language exchange with a student in Korea', pic: 'kr', letter: ['myongji', 'Congratulations, you have been selected for the Online Language Exchange Program.'] },
+  { who: 'm27', place: "Queen's Commonwealth", what: 'Silver in the essay competition', pic: 'london' },
+  { who: 'm33', place: 'John Locke Institute', what: 'Commended in the essay prize', pic: 'oxford' },
+  { who: 'm38', place: 'AYIMUN', what: 'Accepted as a delegate in Kuala Lumpur', pic: 'my' },
+  { who: 'm45', place: 'Girls Who Code', what: 'Pathways, seven weeks on the data science and AI track', pic: 'nyc' },
+  { who: 'm36', place: 'THINK Global School', what: 'A school that travels. Through to the next stage', pic: 'wing' },
+  { who: 'm44', place: 'Australia', what: 'Offers from several universities in Melbourne' },
+  { who: 'm43', place: 'Model UN', what: 'Best Delegate, twice. Once as the United States' },
   { who: 'm33', place: 'MU20', what: 'Five rounds, 100 ambassadors, top 10 and a full scholarship' },
-  { who: 'm33', place: 'John Locke Institute', what: 'Commended in the essay prize' },
-  { who: 'm27', place: "Queen's Commonwealth", what: 'Silver in the essay competition' },
-  { who: 'm38', place: 'Myongji University', what: 'Eight weeks of online language exchange with a student in Korea', letter: ['myongji', 'Congratulations, you have been selected for the Online Language Exchange Program.'] },
   { who: 'm28', place: 'YES Program', what: 'Discovery Day, along with other members' },
-  { who: 'm43', place: 'Model UN', what: 'Best Delegate, in July' },
   { who: 'X', place: 'Creator of the Year', what: 'Top 100 in a public vote, with 2,581 votes' },
 ];
