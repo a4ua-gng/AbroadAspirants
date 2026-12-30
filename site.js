@@ -13,7 +13,7 @@ export const flap = (text, n) => el('span', { className: 'flap', 'aria-hidden': 
 export const pane = (src, alt = '', more = {}) => el('span', { className: 'pane', ...more }, el('span', { className: 'glass' }, src && el('img', { src, alt, loading: 'lazy', decoding: 'async' })));
 
 export const scroll = { lenis: null };
-if (!calm) import('./assets/vendor/lenis.js').then(({ default: Lenis }) => { scroll.lenis = new Lenis({ lerp: .075, wheelMultiplier: .8, anchors: true, autoRaf: true, prevent: n => !!n.closest?.('.bot,.deck-card'), virtualScroll: e => Math.abs(e.deltaX) <= Math.abs(e.deltaY) }); });
+// Let the browser own scrolling. The 3D camera already interpolates its position.
 
 const top = $('.top'), nav = $('#nav'), menu = $('.menu'); let lastY = scrollY;
 function setMenu(open) { nav.classList.toggle('open', open); $$('main,footer,.ask').forEach(n => { n.inert = open; }); menu.setAttribute('aria-expanded', String(open)); open ? scroll.lenis?.stop() : scroll.lenis?.start(); }
@@ -21,11 +21,11 @@ menu.addEventListener('click', () => { const open = !nav.classList.contains('ope
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
 // Remembers a measurement and takes it again only when the page changes size. Asking the browser for sizes while it scrolls costs frames.
-export function measured(take) { let v = take(); new ResizeObserver(() => { v = take(); }).observe(document.body); return () => v; }
+export function measured(take) { let v = take(), pending = 0; const schedule = () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; v = take(); }); }; new ResizeObserver(schedule).observe(document.body); addEventListener('resize', schedule, { passive: true }); return () => v; }
 // `clear` says whether the header sits on a dark picture right now.
 export function header(clear) {
   const on = () => { const y = scrollY; top.classList.toggle('solid', !clear(y)); if (Math.abs(y - lastY) > 6) { top.classList.toggle('away', y > lastY && y > innerHeight && !nav.classList.contains('open')); lastY = y; } };
-  addEventListener('scroll', on, { passive: true }); on();
+  let pending = 0; addEventListener('scroll', () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; on(); }); }, { passive: true }); on();
 }
 // A phone goes straight to WhatsApp. A computer goes to the QR code first, when the page has one.
 if (matchMedia('(pointer: coarse)').matches || !$('#join')) $$('[data-join]').forEach(a => { a.href = JOIN; a.target = '_blank'; a.rel = 'noopener'; });
@@ -38,7 +38,7 @@ $('footer details')?.addEventListener('toggle', async e => { const box = $('#cre
   box.append('Earth and Mars maps by ', el('a', { href: 'https://www.solarsystemscope.com/textures/' }, 'Solar System Scope'), ', CC BY 4.0, based on NASA images. The bench, ukulele, lantern and night garden by ', el('a', { href: 'https://polyhaven.com' }, 'Poly Haven'), ', CC0.'); }, { once: true });
 
 // The bot's button folds to its icon while the page moves down, so it never covers what is being read.
-let askFrom = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - askFrom) < 40) return; askButton.classList.toggle('small', y > askFrom && y > innerHeight * .5); askFrom = y; }, { passive: true });
+let askFrom = scrollY, askFrame = 0; addEventListener('scroll', () => { if (askFrame) return; askFrame = requestAnimationFrame(() => { askFrame = 0; const y = scrollY; if (Math.abs(y - askFrom) < 40) return; askButton.classList.toggle('small', y > askFrom && y > document.documentElement.clientHeight * .5); askFrom = y; }); }, { passive: true });
 const askButton = el('button', { type: 'button', className: 'ask', 'aria-expanded': 'false' }, el('i', { 'aria-hidden': 'true' }), el('span', { className: 'long' }, 'Ask the scholarship bot'), el('span', { className: 'short' }, 'Scholarship bot'));
 document.body.append(askButton);
 askButton.addEventListener('click', () => import('./bot.js').then(m => m.toggle(askButton)));

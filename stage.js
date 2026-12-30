@@ -15,7 +15,8 @@ export async function startStage({ canvas, onFilm, onReady }) {
   const small = Math.min(innerWidth, innerHeight) < 600 || matchMedia('(pointer: coarse)').matches;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.autoClear = false;
-  let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), W = 0, H = 0;
+  const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75); let W = 0, H = 0, appliedDpr = 0, hallNeedsRender = true;
+  if (small && CSS.supports('height','100lvh')) canvas.style.height = '100lvh';
   const earth = makeEarth(renderer, { small }), photo = earth.photo;
   const pointer = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   if (!small) addEventListener('pointermove', e => { aim.x = e.clientX / innerWidth * 2 - 1; aim.y = 1 - e.clientY / innerHeight * 2; }, { passive: true });
@@ -37,7 +38,7 @@ export async function startStage({ canvas, onFilm, onReady }) {
     const far = orbit(20, 62 + (t - 10.5) * 9, wide ? mix(2.5, 3.5, step(10.5, 11.7, t)) : mix(3.6, 7.4, step(10.5, 11.7, t)), wide ? [mix(0, .46, step(10.6, 11.7, t)), 0] : [0, mix(.3, .66, step(10.5, 11.7, t))]);
     return between(cruise(legs[2].line.path, .97), far, step(10.35, 11.3, t));
   }
-  let clock = 0, intro = 0;
+  let clock = 0, intro = 0, filmDrawn = null;
   function renderFlight(t) {
     let thick = 0, show = 0, pic = null, zoom = 1.05, leg = null;
     for (const l of legs) {
@@ -48,7 +49,7 @@ export async function startStage({ canvas, onFilm, onReady }) {
     }
     fan.forEach(f => f.line.set(step(10.7 + f.wait * .5, 11.6 + f.wait * .6, t), 1)); const lit = step(10.6, 11.4, t); dots.forEach(d => d.set(lit));
     earth.render({ pose: poseAt(t, intro), light: sunAt(t), clock, pointer, glow: mix(.0, 1, intro), wake: mix(.4, 1, step(.3, 1.3, t)), veil: { show: show && pic?.live ? 1 : 0, photo: pic, zoom, thick: show && !pic?.live ? 1 : thick, fly: t * .9 + clock * .012 } });
-    onFilm(t, leg, thick > .55);
+    if (filmDrawn !== t) { onFilm(t, leg, thick > .55); filmDrawn = t; }
   }
 
   /* ---------- hall ---------- */
@@ -76,18 +77,18 @@ export async function startStage({ canvas, onFilm, onReady }) {
     const hang = (win, i) => {
       const s = i % 2 ? 1 : -1, f = new T.Group(); f.position.set(s * 1.72, 1.78, -(i * gap + 6.4)); f.rotation.y = -s * .62;
       f.add(new T.Mesh(new T.BoxGeometry(w + .1, h + .1, .07), gold));
-      const c = document.createElement('canvas'), q = c.getContext('2d', { willReadFrequently: true }); c.width = small ? 768 : 1152; c.height = Math.round(c.width * h / w); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.version = 0;
+      const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = small ? 1280 : 1536; c.height = Math.round(c.width * h / w); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       const art = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, toneMapped: false })); art.position.z = .038; f.add(art);
-      const pane = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshPhysicalMaterial({ color: 0, roughness: .1, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMapIntensity: 1 })); pane.position.z = .046; f.add(pane);
+      if (!small) { const pane = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshPhysicalMaterial({ color: 0, roughness: .1, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMapIntensity: 1 })); pane.position.z = .046; f.add(pane); }
       for (const x of [-w * .4, w * .4]) { const wire = new T.Mesh(new T.BoxGeometry(.008, 2, .008), gold); wire.position.set(x, h / 2 + 1, 0); f.add(wire); }
       things.add(f);
       if (win.empty) { const S = c.width / 1152, g = q.createLinearGradient(0, 0, c.width, c.height); q.fillStyle = '#120b24'; q.fillRect(0, 0, c.width, c.height); g.addColorStop(0, P1); g.addColorStop(.5, '#8b5cf6'); g.addColorStop(1, P5); q.strokeStyle = g; q.lineWidth = 7 * S; q.setLineDash([34 * S, 22 * S]); q.strokeRect(46 * S, 46 * S, c.width - 92 * S, c.height - 92 * S); q.fillStyle = '#fff'; q.textAlign = 'center'; q.font = `700 ${122 * S}px Syne`; q.fillText('You can be', c.width / 2, c.height / 2 - 34 * S); q.fillText('here next', c.width / 2, c.height / 2 + 100 * S); q.fillStyle = '#e2d9f5'; q.font = `400 ${40 * S}px Outfit`; q.fillText('This frame is waiting for a name.', c.width / 2, c.height / 2 + 196 * S); t.needsUpdate = true; earth.queue(t); return f; }
-      fetch(win.real ? `assets/real/${win.real}.webp` : `assets/photo/${win.photo}-m.webp`).then(r => r.blob()).then(b => createImageBitmap(b)).then(im => {
+      fetch(win.real ? `assets/real/${win.real}.webp` : `assets/photo/${win.photo}.webp`).then(r => r.ok ? r : (win.real ? Promise.reject(Error('Photo unavailable')) : fetch(`assets/photo/${win.photo}-m.webp`))).then(r => { if (!r.ok) throw Error('Photo unavailable'); return r.blob(); }).then(b => createImageBitmap(b)).then(im => {
         const S = c.width / 1152, k = Math.max(c.width / im.width, c.height / im.height);
         q.drawImage(im, (c.width - im.width * k) / 2, (c.height - im.height * k) / 2, im.width * k, im.height * k); im.close();
         const l = q.createLinearGradient(0, c.height * .3, 0, c.height); l.addColorStop(0, '#09090f00'); l.addColorStop(1, '#09090fee'); q.fillStyle = l; q.fillRect(0, 0, c.width, c.height);
-        q.fillStyle = '#fff'; q.font = `700 ${116 * S}px Syne`; q.fillText(win.place, 54 * S, c.height - 178 * S); q.font = `500 ${44 * S}px Outfit`; q.fillText(win.what, 58 * S, c.height - 108 * S);
-        q.fillStyle = '#e2d9f5'; q.font = `400 ${36 * S}px Outfit`; q.fillText(win.who.map(x => people[x]).join('  '), 58 * S, c.height - 54 * S); t.needsUpdate = true; earth.queue(t);
+        q.fillStyle = '#fff'; q.font = `700 ${116 * S}px Syne`; q.fillText(win.place, 54 * S, c.height - 178 * S); q.font = `500 ${44 * S}px Outfit`; q.fillText(win.what, 58 * S, c.height - 108 * S, c.width - 116 * S);
+        q.fillStyle = '#e2d9f5'; q.font = `400 ${36 * S}px Outfit`; q.fillText(win.who.map(x => people[x]).join('  '), 58 * S, c.height - 54 * S, c.width - 116 * S); t.needsUpdate = true; earth.queue(t);
       }).catch(() => {});
       return f;
     };
@@ -98,8 +99,8 @@ export async function startStage({ canvas, onFilm, onReady }) {
     const wall = new T.Mesh(new T.PlaneGeometry(6.4, 4.4), new T.MeshStandardMaterial({ color: '#140d26', roughness: 1 })); wall.position.set(0, 2.2, end); things.add(wall);
 
     // Polished floor: the hall drawn again upside down, seen through dark wood.
-    const under = things.clone(); under.scale.y = -1; scene.add(under);
-    const floor = new T.Mesh(new T.PlaneGeometry(6.4, length), new T.MeshStandardMaterial({ map: tile('dif', true), normalMap: tile('nor'), roughnessMap: tile('rou'), color: '#4b3a72', transparent: true, opacity: .8, envMapIntensity: .8 })); floor.rotation.x = -Math.PI / 2; floor.position.z = midZ; floor.renderOrder = 2; scene.add(floor);
+    if (!small) { const under = things.clone(); under.scale.y = -1; scene.add(under); }
+    const floor = new T.Mesh(new T.PlaneGeometry(6.4, length), new T.MeshStandardMaterial({ map: tile('dif', true), normalMap: tile('nor'), roughnessMap: tile('rou'), color: '#4b3a72', transparent: !small, opacity: small ? 1 : .8, envMapIntensity: .8 })); floor.rotation.x = -Math.PI / 2; floor.position.z = midZ; floor.renderOrder = 2; scene.add(floor);
     scene.add(new T.HemisphereLight('#b9a4ff', '#1a0f2e', 1.5));
     const lamp = new T.PointLight('#ffe6f5', 14, 11, 1.6); scene.add(lamp);
     const look = new T.Vector3(), at = new T.Vector3();
@@ -115,34 +116,35 @@ export async function startStage({ canvas, onFilm, onReady }) {
 
   /* ---------- loop ---------- */
   const filmEl = document.querySelector('[data-scene="film"]'), hallEl = document.querySelector('[data-scene="hall"]'), spots = {};
+  let measureFrame = 0;
   function measure() {
-    W = innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); earth.resize(W, H);
-    if (hall) { hall.eye.aspect = W / H; hall.eye.updateProjectionMatrix(); }
-    for (const [k, el] of [['film', filmEl], ['hall', hallEl]]) { const r = el.getBoundingClientRect(); spots[k] = { top: r.top + scrollY, h: r.height }; }
+    measureFrame = 0;
+    const nextW = canvas.clientWidth || innerWidth, nextH = canvas.clientHeight || innerHeight;
+    if (W !== nextW || H !== nextH || appliedDpr !== dpr) { W = nextW; H = nextH; appliedDpr = dpr; hallNeedsRender = true; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); earth.resize(W, H); if (hall) { hall.eye.aspect = W / H; hall.eye.updateProjectionMatrix(); } }
+    for (const [k, el] of [['film', filmEl], ['hall', hallEl]]) { const r = el.getBoundingClientRect(); spots[k] = { top: r.top + scrollY, h: r.height, viewport: el.firstElementChild?.clientHeight || H }; }
   }
-  new ResizeObserver(measure).observe(document.body); addEventListener('resize', measure); measure();
+  const scheduleMeasure = () => { if (!measureFrame) measureFrame = requestAnimationFrame(measure); }; const sizes = new ResizeObserver(scheduleMeasure); sizes.observe(document.body); sizes.observe(filmEl); sizes.observe(hallEl); addEventListener('resize', scheduleMeasure, { passive: true }); measure();
 
   // The picture follows the scroll with weight, like an aircraft, instead of jumping with each notch of the wheel.
-  let last = performance.now(), slow = 0, frames = 0, live = false, at = null, opened = 0;
-  const inView = (s, m = 0) => scrollY + H * (1 + m) > s.top && scrollY < s.top + s.h + H * m;
-  const progress = s => clamp((scrollY - s.top) / Math.max(1, s.h - H));
+  let last = performance.now(), at = null, opened = 0, hallAt = null, hallDrawn = null, visibleScene = null;
+  const inView = (s, m = 0) => scrollY + s.viewport * (1 + m) > s.top && scrollY < s.top + s.h + s.viewport * m;
+  const progress = s => clamp((scrollY - s.top) / Math.max(1, s.h - s.viewport));
   function frame(now) {
     requestAnimationFrame(frame);
     const raw = (now - last) / 1000, dt = Math.min(raw, .05); last = now; clock += dt;
-    earth.feed();
+    const s = inView(spots.film) ? 'film' : inView(spots.hall) ? 'hall' : null;
+    if (s !== visibleScene) { canvas.style.visibility = s ? 'visible' : 'hidden'; visibleScene = s; hallDrawn = null; }
+    if (!s || document.hidden) { at = hallAt = hallDrawn = filmDrawn = null; return; }
+    const uploaded = earth.feed();
     for (const k of ['x', 'y']) pointer[k] += (aim[k] - pointer[k]) * (1 - Math.exp(-dt * 3));
     if (opened) { intro = 1 - Math.pow(1 - clamp((clock - opened) / 3.6), 3); }
-    const s = inView(spots.film) ? 'film' : inView(spots.hall) ? 'hall' : null;
-    canvas.style.visibility = s ? 'visible' : 'hidden';
-    if (!s) { slow = frames = 0; at = null; return; }
-    if (s === 'film') { const want = progress(spots.film) * END; at = at === null || Math.abs(want - at) > 3 ? want : at + (want - at) * (1 - Math.exp(-dt * 4.2)); renderFlight(at); } else { at = null; hall?.render(progress(spots.hall)); }
-    // Lower the resolution if this machine cannot keep up.
-    if (live && raw < .2) { frames++; slow += raw; if (frames === 90) { if (slow / 90 > .024 && dpr > 1) { dpr = Math.max(1, dpr - .35); measure(); } frames = slow = 0; } }
+    if (s === 'film') { const want = progress(spots.film) * END; at = at === null || small ? want : at + (want - at) * (1 - Math.exp(-dt * 14)); if (Math.abs(want - at) < .001) at = want; renderFlight(at); hallAt = hallDrawn = null; } else { at = null; const want = progress(spots.hall); hallAt = hallAt === null || small ? want : hallAt + (want - hallAt) * (1 - Math.exp(-dt * 14)); if (Math.abs(want - hallAt) < .00015) hallAt = want; if (hall && (!small || uploaded || hallNeedsRender || hallDrawn === null || Math.abs(hallAt - hallDrawn) > .00008)) { hall.render(hallAt); hallDrawn = hallAt; hallNeedsRender = false; } }
+    // The backing buffer remains stable while scrolling; only actual viewport changes resize it.
   }
   // The hall is built while the opening line is still on screen.
   const art = [new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'assets/brand/logo.webp'; }), ...['700 40px Syne', '400 40px Outfit', '500 40px Outfit'].map(f => document.fonts.load(f).catch(() => {}))];
   async function openHall() { [logo] = await Promise.all(art); const h = await buildHall(); h.eye.aspect = W / H; h.eye.updateProjectionMatrix(); await renderer.compileAsync(h.scene, h.eye).catch(() => {}); await quiet(); renderer.setScissorTest(true); renderer.setScissor(0, 0, 4, 4); h.render(0); renderer.setScissorTest(false); hall = h; hall.eye.aspect = W / H; }
   await earth.ready; while (earth.feed()); await earth.warm(); env = new T.PMREMGenerator(renderer).fromScene(new T.RoomEnvironment(), .03).texture; openHall().catch(e => console.warn('Hall:', e.message)); legs.forEach(l => photo(l.photo));
-  requestAnimationFrame(frame); live = true; requestAnimationFrame(() => requestAnimationFrame(onReady));
+  requestAnimationFrame(frame); requestAnimationFrame(() => requestAnimationFrame(onReady));
   return { open() { opened = opened || clock || .001; }, skip() { opened = clock - 9; }, debug: () => ({ dpr, hall: !!hall, at, calls: renderer.info.render.calls }) };
 }
