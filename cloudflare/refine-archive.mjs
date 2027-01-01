@@ -2,99 +2,8 @@
 // Apply to the existing index.js module, preserving assets, bindings and routing.
 // The repository root is a separate, older site. Do not replace the static asset bundle.
 import { readFileSync, writeFileSync } from 'node:fs';
-const css = `
-:root{--aa-edge:clamp(20px,5vw,86px)}
-#home .say,.log-top>.wrap,.top:has(+main) {padding-inline:var(--aa-edge)}
-.log-top>.wrap h1{margin-left:0;font-size:min(11.5vw,21svh,11rem);line-height:1.04}
-.log-top>.wrap{padding-block:clamp(85px,16svh,150px) clamp(32px,7svh,90px)}
-.log-top>.wrap p{font-size:clamp(16px,min(2vw,3.2svh),22px);max-width:58ch}
-@media(max-height:820px){
-#home .say{padding-block:clamp(62px,12svh,100px) 6svh}
-#home .say :is(h1,h2){font-size:clamp(30px,min(6.4vw,9.2svh),76px);line-height:1.03}
-#home .say>p{margin-top:2svh;font-size:clamp(15px,2.6svh,20px);line-height:1.35}
-#home .pings{margin-top:2.5svh;gap:1svh}
-#home .pings li{padding:1svh 12px;font-size:clamp(14px,2.4svh,18px);line-height:1.25;margin:0}
-#home .pings b{font-size:clamp(12px,2.1svh,15px);line-height:1.18}
-#home .acts{margin-top:2svh}
-}
-@media(max-height:480px) and (min-width:680px){
-#home .pings{display:grid;grid-template-columns:1fr 1fr}
-#home .pings li{max-width:100%}
-}
-@media(min-width:981px) and (max-width:1350px){
-#top.top{padding-inline:var(--aa-edge)}
-#top #nav{gap:1.45vw}
-#top #nav a{font-size:clamp(14px,1.32vw,18px)}
-}
-.aa-school{background:#f8f8ff;color:#17132c}
-.aa-partner{max-width:1240px;margin:auto;padding:clamp(110px,16vh,175px) var(--aa-edge) 90px}
-.aa-partner h1{font-size:clamp(40px,7.1vw,100px);letter-spacing:-.055em;line-height:1.06;margin:0}
-.aa-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:clamp(26px,5vw,80px);margin:clamp(32px,5vw,76px) 0}
-.aa-terms section{border-top:2px solid #5b46de;padding-top:22px}
-.aa-terms h2{font-size:clamp(25px,2.35vw,34px);letter-spacing:-.04em;line-height:1.14}
-.aa-terms p{font-size:clamp(16px,1.38vw,20px);line-height:1.55;margin:16px 0 0;color:#454059}
-.aa-partner a{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 24px;background:#302068;color:white;padding:18px 24px;border-radius:22px;font-weight:700;max-width:100%}
-.aa-partner a:hover{background:#4e37ad}
-.aa-partner span{font-size:clamp(13px,1.25vw,18px);font-weight:500;overflow-wrap:anywhere}
-body:has(main.aa-school) .ask{display:none}
-body:has(main.aa-school) #top{background:white;color:#17132c}
-body:has(main.aa-school) #top .menu{background:#302068;color:white}
-body:has(main.aa-school) #top::before{display:none}
-@media(max-width:480px){
-.aa-partner{padding-top:98px}
-.aa-partner a{padding:14px 17px;gap:6px 12px}
-.aa-terms h2{font-size:25px}
-}
-@media(prefers-reduced-motion:no-preference){
-#cover .bb-pin{isolation:isolate;contain:paint}
-#cover #film{transform:translateZ(0);backface-visibility:hidden}
-#cover .bb-say,#cover .bb-open{will-change:transform,opacity}
-}
-@media(max-width:820px){body.aa-cover-visible .ask{display:none}}
-.aa-partner{padding-top:clamp(98px,13vh,145px)}
-.aa-partner h1{font-size:clamp(38px,6.2vw,84px)}
-.aa-partner .aa-terms{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:4vw;margin:34px 0}
-.aa-photo{margin:0;position:relative;overflow:hidden;border-radius:24px;background:#282143;isolation:isolate}
-.aa-photo img{display:block;width:100%;height:clamp(300px,31vw,420px);object-fit:cover}
-.aa-photo figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,#0c071dcc);color:white;font-size:15px;font-weight:600}
-.aa-switch{display:flex;background:#e9e6f7;border-radius:30px;padding:5px;margin-bottom:26px}
-.aa-switch button{flex:1;padding:12px 6px;border:0;border-radius:28px;color:#352761;background:transparent;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.aa-switch button[aria-pressed=true]{background:#302068;color:white}
-.aa-terms .aa-copy section{border:0;padding:0}
-.aa-terms .aa-copy section[hidden]{display:none}
-.aa-copy a{margin-top:22px;padding:15px 18px;gap:6px 12px}
-.aa-copy a span{font-size:14px}
-@media(max-width:800px){
-.aa-partner .aa-terms{grid-template-columns:1fr;gap:20px;margin-top:22px}
-.aa-photo img{height:clamp(165px,44vw,260px)}
-.aa-switch{margin-bottom:18px}
-.aa-terms p{margin-top:10px}
-.aa-copy a span{font-size:13px}
-}
-.aa-intro{margin-top:14px;font-size:clamp(16px,1.55vw,22px);color:#494268}
-.aa-photo figcaption{width:100%;background:linear-gradient(transparent,rgba(9,5,29,.94));padding:55px 20px 20px}
-.aa-photo strong{display:block;font-size:clamp(20px,2.15vw,32px);line-height:1.12;margin-top:6px;letter-spacing:-.035em}
-.aa-bar{position:absolute;right:12px;top:12px;display:flex;gap:4px}
-.aa-bar button,.aa-sample button{border:none;border-radius:30px;color:white;background:#17132ce6;cursor:pointer;min-height:42px;min-width:42px;padding:0 12px;font-weight:700}
-.aa-bar button:hover,.aa-sample button:hover{background:#6242c6}
-.aa-sample{border-block:1px solid #cbc5df;padding:18px 0}
-.aa-sample summary{cursor:pointer;font-size:clamp(18px,2vw,25px);font-weight:700}
-.aa-paper{max-width:740px;margin:24px auto;background:white;padding:clamp(16px,4vw,48px);border-top:6px solid #51369b}
-.aa-paper img{display:block;margin-bottom:12px}
-.aa-paper label,.aa-paper p,.aa-paper b{display:block;margin:14px 0}
-.aa-paper h2{font-size:clamp(25px,3vw,38px);line-height:1.12}
-.aa-paper input,.aa-paper select{display:block;box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #bdb7d6;font:inherit;color:#282143;background:#faf9ff}
-.aa-sample button{display:block;margin:auto;padding:10px 22px}
-.aa-print{display:none}
-@media(max-width:800px){.aa-photo img{height:clamp(210px,54vw,290px)}}
-@media print{
-body:has(.aa-school) > :not(main),.aa-partner>:not(.aa-sample),.aa-sample :is(summary,button,input,select){display:none!important}
-html,body,main.aa-school,.aa-partner,.aa-sample,.aa-paper{background:white!important;padding:0!important;margin:0!important;max-width:none!important;height:auto!important;overflow:visible!important}
-.aa-paper{font-size:12pt}.aa-print{display:block;font-weight:bold;overflow-wrap:anywhere}
-}
-`;
-
-function refine() {
+const css = ':root{--aa-edge:clamp(20px,5vw,86px)}\n#home .say,.log-top>.wrap,.top:has(+main) {padding-inline:var(--aa-edge)}\n.log-top>.wrap h1{margin-left:0;font-size:min(11.5vw,21svh,11rem);line-height:1.04}\n.log-top>.wrap{padding-block:clamp(85px,16svh,150px) clamp(32px,7svh,90px)}\n.log-top>.wrap p{font-size:clamp(16px,min(2vw,3.2svh),22px);max-width:58ch}\n@media(max-height:820px){\n#home .say{padding-block:clamp(62px,12svh,100px) 6svh}\n#home .say :is(h1,h2){font-size:clamp(30px,min(6.4vw,9.2svh),76px);line-height:1.03}\n#home .say>p{margin-top:2svh;font-size:clamp(15px,2.6svh,20px);line-height:1.35}\n#home .pings{margin-top:2.5svh;gap:1svh}\n#home .pings li{padding:1svh 12px;font-size:clamp(14px,2.4svh,18px);line-height:1.25;margin:0}\n#home .pings b{font-size:clamp(12px,2.1svh,15px);line-height:1.18}\n#home .acts{margin-top:2svh}\n}\n@media(max-height:480px) and (min-width:680px){\n#home .pings{display:grid;grid-template-columns:1fr 1fr}\n#home .pings li{max-width:100%}\n}\n@media(min-width:981px) and (max-width:1350px){\n#top.top{padding-inline:var(--aa-edge)}\n#top #nav{gap:1.45vw}\n#top #nav a{font-size:clamp(14px,1.32vw,18px)}\n}\n@media(prefers-reduced-motion:no-preference){\n#cover .bb-pin{isolation:isolate;contain:paint}\n#cover #film{transform:translateZ(0);backface-visibility:hidden}\n#cover .bb-say,#cover .bb-open{will-change:transform,opacity}\n}\n@media(max-width:820px){body.aa-cover-visible .ask{display:none}}\nbody:has(.aa-school) .ask{display:none}\nbody:has(.aa-school) #top{background:white;color:#19172a}\nbody:has(.aa-school) #top .menu{background:#241b4d;color:white}\nbody:has(.aa-school) #top::before{display:none}\n.aa-school{color:#19182b;background:#fff}\n.aa-school *{box-sizing:border-box}\n.aa-school .sp-inner{width:min(89%,1240px);margin:auto}\n.aa-school :is(h1,h2,h3,p){margin:0;letter-spacing:normal}\n.aa-school :is(h1,h2){letter-spacing:-.055em;text-wrap:balance}\n.aa-school p{font-size:clamp(16px,1.36vw,20px);line-height:1.5}\n.aa-school button{cursor:pointer;font:inherit;border:none;background:none;color:inherit}\n.aa-school :focus-visible{outline:3px solid #458fff;outline-offset:3px}\n.sp-hero{position:relative;isolation:isolate;color:white;background:#162443;margin-top:0;padding-top:84px}\n.sp-images,.sp-images img,.sp-images:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.sp-images{z-index:-1;overflow:hidden;top:80px;height:calc(100% - 80px)}\n.sp-images img{opacity:0;transition:opacity 1s}\n.sp-images .sp-active{opacity:1}\n.sp-images:after{content:"";background:linear-gradient(90deg,#080f24dd,rgba(7,15,33,.62) 38%,transparent 88%),linear-gradient(0deg,#060d21a8,transparent 42%)}\n.sp-front{padding:clamp(54px,8vh,100px) 0 26px}\n.aa-school .sp-tag{font:600 12px/1.5 monospace;letter-spacing:.11em;text-transform:uppercase}\n.aa-school .sp-front h1{font-size:clamp(52px,7.3vw,110px);line-height:.99;margin:23px 0;color:white}\n.sp-front p{max-width:540px;color:#f8faff}\n.aa-school .sp-actions,.sp-reel,.sp-reel div,.sp-types{display:flex;align-items:center;gap:12px}\n.aa-school .sp-actions{margin-top:28px;flex-wrap:wrap}\n.aa-school .sp-actions :is(a,button){font-size:16px;font-weight:650;line-height:1.25;padding:15px 23px;border:1px solid #ffffff88;border-radius:40px;color:white;text-decoration:none;display:inline-flex;justify-content:center}\n.aa-school .sp-actions a:first-child{background:white;color:#16172b}\n.aa-school .sp-actions :is(a,button):hover{box-shadow:0 0 0 3px #9baafe}\n.sp-reel{justify-content:space-between;border-top:1px solid #ffffff50;margin-top:clamp(42px,7vh,86px);padding-top:18px;font-size:15px}\n.sp-reel div{gap:6px}\n.aa-school .sp-reel button{background:#09142c77;border:1px solid #ffffff88;border-radius:40px;height:42px;min-width:42px;font-size:19px}\n.aa-school .sp-reel button:nth-child(2){font-size:14px;min-width:72px}\n.aa-school .sp-reel button:hover{background:#111b37}\n.aa-school #bulletins{padding-block:clamp(46px,6vw,90px);scroll-margin-top:72px}\n#bulletins .sp-tag{color:#543bb4}\n.aa-school h2{font-size:clamp(36px,4.6vw,70px);line-height:1.07;margin:12px 0 16px}\n.aa-school #bulletins>p{max-width:64ch;color:#4e5363}\n.sp-studio{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(25px,5vw,80px);margin-top:38px}\n.sp-studio>*{min-width:0}\n.sp-preview{background:#edeffc;background-image:radial-gradient(#c4c9e0 1px,transparent 1px);background-size:15px 15px;border-radius:25px;padding:clamp(22px,3vw,50px);display:grid;place-items:center}\n.aa-school .sp-preview canvas{position:static;display:block;width:min(100%,410px);height:auto;aspect-ratio:4/5;box-shadow:0 10px 32px #151d4933;max-width:100%}\n.sp-types{gap:4px;padding:5px;background:#f0eff8;border-radius:36px}\n.aa-school .sp-types button{flex:1;padding:13px 3px;border-radius:32px;font-size:clamp(13px,1.1vw,16px);font-weight:600}\n.sp-types button[aria-pressed=true]{background:#282057;color:white}\n.sp-edit label{display:block;font-size:15px;font-weight:600;margin-top:19px;min-width:0}\n.sp-line{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n.sp-edit input{display:block;width:100%;background:#fff;border:1px solid #cfd1de;border-radius:10px;margin-top:7px;line-height:1.45;font-family:inherit;font-size:16px;font-weight:400;color:#1a1930;padding:13px}\n.aa-school .sp-actions button{background:#30206e;border-color:#30206e}\n.aa-school .sp-actions button+button{background:white;color:#30206e}\n.sp-edit small{display:block;font-size:13px;color:#555b72;margin-top:13px}\n.sp-join{background:#161735;color:white;padding:60px 0}\n.sp-join .sp-inner{display:grid;grid-template-columns:1fr 1fr;gap:24px 65px}\n.sp-join h2,.sp-join a{grid-column:1/-1}\n.sp-join h3{font-size:24px;margin-bottom:12px}\n.sp-join p{color:#dee1fa}\n.sp-join a{color:white;font-size:clamp(15px,2.3vw,30px);text-decoration:underline;text-underline-offset:6px;overflow-wrap:anywhere;justify-self:start}\n@media(max-width:850px){\n.sp-studio,.sp-join .sp-inner{grid-template-columns:1fr}\n.aa-school .sp-inner{width:90%}\n.sp-hero{padding-top:72px}\n.sp-images{top:72px;height:calc(100% - 72px)}\n.sp-images:after{background:linear-gradient(0deg,#080f24ce,rgba(6,15,32,.42) 90%)}\n.sp-front{padding:100px 0 20px}\n.aa-school .sp-front h1{font-size:clamp(40px,10.6vw,72px);margin:18px 0}\n.aa-school .sp-tag{font-size:10px;letter-spacing:.07em}\n.aa-school .sp-actions{gap:8px}\n.aa-school .sp-actions :is(a,button){font-size:14px;padding:14px 12px}\n.sp-reel{font-size:13px;gap:6px}\n.sp-reel div{gap:4px}\n.sp-reel span{max-width:50%}\n.sp-studio{margin-top:24px}\n.aa-school .sp-types button{font-size:clamp(11px,3.1vw,15px)}\n.sp-line{gap:8px}\n.sp-edit input{padding:12px 9px}\n}\n@media(prefers-reduced-motion:reduce){.sp-images img{transition:none}}\n@media print{\nbody:has(.aa-school)>:not(main),.aa-school>:not(#bulletins),.aa-school #bulletins>:not(.sp-studio),.aa-school .sp-edit{display:none!important}\nbody:has(.aa-school),.aa-school,.aa-school #bulletins,.sp-studio,.sp-preview{display:block!important;padding:0!important;margin:0!important;width:100%!important;background:white!important}\n.aa-school .sp-preview canvas{width:100%!important;max-height:95vh!important;object-fit:contain;box-shadow:none!important}\n}\n';
+function refine(){
 const aaPath=location.pathname.replace(/(\.html|\/)$/,'');
 if(['','/index','/stories','/lore','/schools'].includes(aaPath)&&!document.querySelector('#aa-layout')){
   document.head.append(el('link',{rel:'stylesheet',href:'/api/aa-layout.css',id:'aa-layout'}));
@@ -122,91 +31,136 @@ if(aaPath==='/lore'){
   }
 }
 if(aaPath==='/schools'){
-  function partnership(){
-    const main=$('main');
-    if(!main||main.querySelector('.aa-partner'))return;
-    main.className='aa-school';
-    main.innerHTML=`<div class="aa-partner">
-<h1>School partnerships</h1><p class="aa-intro">A notice on your school board could be someone’s first step abroad.</p>
-<div class="aa-terms">
-<section><h2>What we offer</h2><p>Each month, we send your school a free bulletin with scholarships, exchanges and competitions, including deadlines and application links.</p><p>Students can bring their questions to weekly Q&A sessions with peers who’ve applied.</p></section>
-<section><h2>What we ask from your school</h2><p>Choose a teacher to stay in touch with us and share the bulletin with students.</p><p>Tell us which opportunities your students want and what makes applying difficult. We’ll use that feedback to plan upcoming bulletins and Q&As.</p></section>
-</div>
-<a href="mailto:abroadaspirants343@gmail.com?subject=School%20partnership">Email us <span>abroadaspirants343@gmail.com ↗</span></a>
-</div>
-`;
-    const terms=main.querySelector('.aa-terms'), sections=[...terms.children];
-    const photo=el('img',{alt:'',decoding:'async'}),caption=el('figcaption');
-    const figure=el('figure',{className:'aa-photo'},photo,caption);
-    const controls=el('div',{className:'aa-switch',role:'group','aria-label':'Partnership details'});
-    const copy=el('div',{className:'aa-copy'},controls,...sections,main.querySelector('.aa-partner>a'));
-    terms.replaceChildren(figure,copy);
-    const photos=[
-      ['campus','The painted wall of the GrEEK Campus','The GrEEK Campus · Cairo'],
-      ['innovators','AFS Global STEM Innovators programme screen','Global STEM Innovators · Pune'],
-      ['pyramid','A pyramid under a clear sky','Giza · Egypt'],
-      ['daly','Daly College after dark','Daly College · Indore'],
-      ['nightflight','City lights from an aeroplane window','A first flight abroad']
-    ];
-    const bar=el('div',{className:'aa-bar'}),place=el('span');
-    figure.append(bar);
-    caption.append(place,el('strong',{},'Your students could be here.'));
-    let current=0,playing=!calm;
-    function frame(i){
-      current=(i+photos.length)%photos.length;
-      const [src,alt,label]=photos[current];
-      photo.src='/assets/real/'+src+'.webp';photo.alt=alt;
-      place.textContent='0'+(current+1)+' / 05   ·   '+label;
-      if(!calm)photo.animate([{opacity:.5,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'ease-out'});
-    }
-    const pause=el('button',{type:'button'});
-    function play(on){playing=on;pause.textContent=on?'Pause':'Play'}
-    pause.onclick=()=>play(!playing);
-    function arrow(step,label){return el('button',{type:'button','aria-label':label,onclick:()=>{play(false);frame(current+step)}},step<0?'←':'→')}
-    bar.append(arrow(-1,'Previous photo'),pause,arrow(1,'Next photo'));
-    play(playing);frame(0);
-    setInterval(()=>{if(playing&&!document.hidden&&!figure.matches(':hover,:focus-within'))frame(current+1)},4800);
-    const preview=el('details',{className:'aa-sample'});
-    preview.innerHTML='<summary>Try a school bulletin template</summary><div class="aa-paper"><img src="/assets/brand/logo-180.png" alt="Abroad Aspirants" width="65" height="71"><b>Abroad Aspirants · Student opportunities</b><label>School name<input maxlength="85" placeholder="Your school"></label><label>Choose a topic<select><option>Exchanges</option><option>Scholarships</option><option>Competitions</option></select></label><h2></h2><p></p><label>Programme name<input placeholder="Add an opportunity"></label><label>Deadline<input placeholder="Day, month and time zone"></label><label>Official application link<input placeholder="https://"></label><p>Check eligibility, costs and deadlines on the official programme website before applying.</p><b>Abroad Aspirants · abroadaspirant.in</b></div><button type="button">Print or save as PDF</button>';
-    main.firstElementChild.append(preview);
-    const topic=preview.querySelector('select');
-    function change(){
-      const [title,body]=[
-        ['Could you spend a term abroad?','Ask your teacher about exchange dates, host families and travel funding. Bring one question to our next student Q&A.'],
-        ['What could a scholarship cover?','Check whether tuition, housing and travel are included. Ask a teacher early if you need a recommendation.'],
-        ['What would your team build?','Find a teammate, read the challenge and agree on a first idea. Check the team size and submission rules together.']
-      ][topic.selectedIndex];
-      preview.querySelector('h2').textContent=title;preview.querySelector('p').textContent=body;
-    }
-    topic.onchange=change;change();
-    preview.querySelector('button').onclick=()=>window.print();
-    preview.querySelectorAll('input,select').forEach(input=>{
-      const printable=el('span',{className:'aa-print'});
-      input.after(printable);
-      input.oninput=()=>printable.textContent=input.value||'________________________';
-      input.oninput();
-    });
-    const slides=[['What we offer'],['Your school’s role']];
-    function select(i){
-      sections.forEach((panel,j)=>{
-        panel.hidden=j!==i;
-        controls.children[j].setAttribute('aria-pressed',String(j===i));
-      });
-      if(!calm)for(const node of [sections[i]])node.animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
-    }
-    slides.forEach(([label],i)=>{
-      sections[i].id='aa-panel-'+i;
-      controls.append(el('button',{type:'button',onclick:()=>select(i),'aria-controls':sections[i].id},label));
-    });
-    select(0);
-    document.title='School partnerships | Abroad Aspirants';
-    $('#top')?.classList.add('solid');
+ function schools(){
+  const main=$('main');
+  if(!main||main.querySelector('.sp-hero'))return;
+  document.title='School partnerships & free bulletin templates | Abroad Aspirants';
+  main.className='aa-school';
+  main.innerHTML=`
+  <section class="sp-hero">
+   <div class="sp-images"></div>
+   <div class="sp-inner sp-front">
+    <div class="sp-tag">Abroad Aspirants &nbsp; / &nbsp; School partnerships</div>
+    <h1>Your students<br>could be here.</h1>
+    <p>Bring scholarships, exchanges and competitions to your school with a free monthly bulletin and weekly student Q&As.</p>
+    <div class="sp-actions"><a href="#bulletins">Create a bulletin ↓</a><a href="mailto:abroadaspirants343@gmail.com?subject=School%20partnership">Partner with us ↗</a></div>
+    <div class="sp-reel"><span></span><div><button aria-label="Previous photo">←</button><button></button><button aria-label="Next photo">→</button></div></div>
+   </div>
+  </section>
+  <section id="bulletins" class="sp-inner">
+    <div class="sp-tag">Free templates &nbsp; / &nbsp; For teachers</div>
+    <h2>Make a school bulletin</h2>
+    <p>Choose a template and add an opportunity. Download the poster for your class group or print it for the noticeboard.</p>
+    <div class="sp-studio">
+     <div class="sp-edit">
+      <div class="sp-types" role="group" aria-label="Bulletin templates"></div>
+      <label>School name<input maxlength="65" placeholder="Your school"></label>
+      <label>Programme name<input maxlength="80" placeholder="Add the programme title"></label>
+      <div class="sp-line"><label>Who can apply<input maxlength="36" placeholder="e.g. Classes 9–12"></label><label>Deadline<input maxlength="35" placeholder="Date and time zone"></label></div>
+      <label>Official link or school contact<input maxlength="110" placeholder="Application URL or email"></label>
+      <div class="sp-actions"><button id="sp-save">Download PNG ↓</button><button id="sp-print">Print / PDF</button></div>
+      <small role="status">Your edits stay in this browser tab.</small>
+     </div>
+     <div class="sp-preview"><canvas width="1600" height="2000" role="img" aria-label="Bulletin preview"></canvas></div>
+    </div>
+  </section>
+  <section class="sp-join"><div class="sp-inner">
+   <h2>Partner with us</h2>
+   <div><h3>What we offer</h3><p>We send a free monthly roundup of opportunities with deadlines and application links. Students can ask past applicants questions every week.</p></div>
+   <div><h3>Your school’s role</h3><p>Choose a teacher to share the bulletin and tell us what your students want to explore. Their questions help us plan the next session.</p></div>
+   <a href="mailto:abroadaspirants343@gmail.com?subject=School%20partnership">abroadaspirants343@gmail.com ↗</a>
+  </div></section>`;
+  $('#top')?.classList.add('solid');
+  const shots=[['pyramid','Giza, Egypt'],['campus','The GrEEK Campus, Cairo'],['daly','Daly College, Indore'],['nightflight','Above the city'],['rooftops','Cairo, Egypt']];
+  const gallery=$('.sp-images'),reel=$('.sp-reel'),[prev,pause,next]=$$('.sp-reel button');
+  let active=0,playing=!calm;
+  const src=name=>'/assets/real/'+name+'.webp';
+  const images=shots.map(([file,title],i)=>{
+   const image=el('img',{alt:title,decoding:'async',fetchPriority:i?'low':'high',src:src(file)});
+   gallery.append(image);return image;
+  });
+  function show(i){
+    active=(i+shots.length)%shots.length;
+    images.forEach((im,n)=>{im.classList.toggle('sp-active',n===active);im.setAttribute('aria-hidden',String(n!==active))});
+    reel.firstChild.textContent='0'+(active+1)+' / 05   ·   '+shots[active][1];
   }
-  if(document.readyState==='complete')partnership();else addEventListener('DOMContentLoaded',partnership,{once:true});
+  function play(value){playing=value;pause.textContent=value?'Pause':'Play'}
+  prev.onclick=()=>{play(false);show(active-1)};
+  next.onclick=()=>{play(false);show(active+1)};
+  pause.onclick=()=>play(!playing);
+  show(0);play(playing);
+  setInterval(()=>{const n=(active+1)%shots.length;if(playing&&!document.hidden&&images[n].naturalWidth&&scrollY<gallery.offsetHeight)show(n)},5500);
+  const themes=[
+   ['Exchange','A term abroad','Explore a new classroom, meet a host community and find out how to apply.','pyramid','#173c84'],
+   ['Scholarship','Study funding','Check what the award covers and gather your documents before the deadline.','library','#492b86'],
+   ['Competition','Take the challenge','Read the rules, check the team size and plan your first submission.','track','#085a50']
+  ];
+  const canvas=$('.sp-preview canvas'),ctx=canvas.getContext('2d'),fields=$$('.sp-edit input'),status=$('.sp-edit small');
+  const logo=new Image();logo.src='/assets/brand/logo-180.png';
+  const covers=themes.map(t=>{const im=new Image();im.src=src(t[3]);return im});
+  let index=0;
+  function draw(){
+   const [topic,title,info,,ink]=themes[index],img=covers[index];
+   const [school,name,who,due,url]=fields.map(n=>n.value.trim());
+   ctx.setTransform(2,0,0,2,0,0);
+   const box=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+   function line(str,x,y,size,max,color=ink,bold=700){
+    ctx.font=bold+' '+size+'px Arial, sans-serif';ctx.fillStyle=color;
+    ctx.fillText(str,x,y,max);
+   }
+   function wrap(str,y,size,rows,max=692,color=ink,weight=700){
+    let lines=[];
+    do{
+     ctx.font=weight+' '+size+'px Arial, sans-serif';lines=[''];
+     for(const word of str.split(/\s+/)){
+      const n=lines.length-1,s=(lines[n]+' '+word).trim();
+      if(lines[n]&&ctx.measureText(s).width>max)lines.push(word);else lines[n]=s;
+     }
+     if(lines.length<=rows)break;
+     size-=2;
+    }while(size>14);
+    lines.forEach((s,i)=>line(s,54,y+i*size*1.16,size,max,color,weight));
+   }
+   box('#fff',0,0,800,1000);
+   if(logo.naturalWidth)ctx.drawImage(logo,44,15,74,81);
+   line('Abroad Aspirants',128,49,25,560);line(school||'Your school',128,79,21,610,'#374154',500);
+   box(ink,0,110,800,290);
+   if(img.naturalWidth){
+    const ratio=Math.max(800/img.naturalWidth,290/img.naturalHeight);
+    ctx.save();ctx.beginPath();ctx.rect(0,110,800,290);ctx.clip();
+    ctx.drawImage(img,(800-img.naturalWidth*ratio)/2,255-img.naturalHeight*ratio/2,img.naturalWidth*ratio,img.naturalHeight*ratio);ctx.restore();
+   }
+   box(ink,0,355,340,66);line(topic.toUpperCase(),54,398,24,275,'white');
+   wrap(name||title,495,57,2);
+   wrap(info,626,26,2,692,'#374154',400);
+   box('#e4e5eb',54,695,692,2);
+   line('WHO CAN APPLY',54,740,18,310);line('DEADLINE',421,740,18,310);
+   line(who||'Add eligibility',54,783,27,330,'#151827');line(due||'Add the closing date',421,783,27,325,'#151827');
+   box(ink,0,835,800,165);
+   line('APPLICATION DETAILS',54,886,19,680,'white');
+   const contact=url||'Add an official link or school contact';
+   const segments=contact.length>54?[contact.slice(0,54),contact.slice(54)]:[contact];
+   segments.forEach((s,i)=>line(s,54,930+32*i,27,692,'white',500));
+   canvas.setAttribute('aria-label',[school,topic,name||title,info,who,due,url].filter(Boolean).join('. '));
+  }
+  const tabs=themes.map(([title],i)=>{
+   const b=el('button',{type:'button',onclick:()=>choose(i)},title);
+   $('.sp-types').append(b);return b;
+  });
+  function choose(i){index=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));draw()}
+  fields.forEach(f=>f.oninput=draw);
+  [logo,...covers].forEach(img=>img.onload=draw);
+  choose(0);
+  async function render(){
+   try{await Promise.all([logo.decode(),covers[index].decode()]);draw();status.textContent='Ready to share. Check the details before posting.';return true}
+   catch{status.textContent='The image could not load. Please refresh and try again.';return false}
+  }
+  $('#sp-save').onclick=async()=>{if(await render())el('a',{download:'AA-'+themes[index][0]+'.png',href:canvas.toDataURL('image/png')}).click()};
+  $('#sp-print').onclick=async()=>{if(await render())window.print()};
+ }
+ if(document.readyState==='complete')schools();else addEventListener('DOMContentLoaded',schools,{once:true});
 }
-
 }
-
 const input = readFileSync(process.argv[2], 'utf8');
 const marker = '// AA refinement';
 const route = '  if (Object.hasOwn(UPDATED_MODULES';
@@ -220,3 +174,4 @@ const client = refine.toString().split('{').slice(1).join('{').slice(0,-1);
 const output = base.replace(route,()=>handler+route).replace('2026-12-30-scroll-stability','2027-01-01-archive')
  + '\n'+marker+'\nconst aaCss='+JSON.stringify(css.trimStart())+';\nUPDATED_MODULES["/site.js"]+='+JSON.stringify(client.trimEnd()+'\n')+';\n';
 writeFileSync(process.argv[3],output,{flag:'wx'});
+
