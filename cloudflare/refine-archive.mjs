@@ -71,6 +71,27 @@ body:has(main.aa-school) #top::before{display:none}
 .aa-terms p{margin-top:10px}
 .aa-copy a span{font-size:13px}
 }
+.aa-intro{margin-top:14px;font-size:clamp(16px,1.55vw,22px);color:#494268}
+.aa-photo figcaption{width:100%;background:linear-gradient(transparent,rgba(9,5,29,.94));padding:55px 20px 20px}
+.aa-photo strong{display:block;font-size:clamp(20px,2.15vw,32px);line-height:1.12;margin-top:6px;letter-spacing:-.035em}
+.aa-bar{position:absolute;right:12px;top:12px;display:flex;gap:4px}
+.aa-bar button,.aa-sample button{border:none;border-radius:30px;color:white;background:#17132ce6;cursor:pointer;min-height:42px;min-width:42px;padding:0 12px;font-weight:700}
+.aa-bar button:hover,.aa-sample button:hover{background:#6242c6}
+.aa-sample{border-block:1px solid #cbc5df;padding:18px 0}
+.aa-sample summary{cursor:pointer;font-size:clamp(18px,2vw,25px);font-weight:700}
+.aa-paper{max-width:740px;margin:24px auto;background:white;padding:clamp(16px,4vw,48px);border-top:6px solid #51369b}
+.aa-paper img{display:block;margin-bottom:12px}
+.aa-paper label,.aa-paper p,.aa-paper b{display:block;margin:14px 0}
+.aa-paper h2{font-size:clamp(25px,3vw,38px);line-height:1.12}
+.aa-paper input,.aa-paper select{display:block;box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #bdb7d6;font:inherit;color:#282143;background:#faf9ff}
+.aa-sample button{display:block;margin:auto;padding:10px 22px}
+.aa-print{display:none}
+@media(max-width:800px){.aa-photo img{height:clamp(210px,54vw,290px)}}
+@media print{
+body:has(.aa-school) > :not(main),.aa-partner>:not(.aa-sample),.aa-sample :is(summary,button,input,select){display:none!important}
+html,body,main.aa-school,.aa-partner,.aa-sample,.aa-paper{background:white!important;padding:0!important;margin:0!important;max-width:none!important;height:auto!important;overflow:visible!important}
+.aa-paper{font-size:12pt}.aa-print{display:block;font-weight:bold;overflow-wrap:anywhere}
+}
 `;
 
 function refine() {
@@ -106,7 +127,7 @@ if(aaPath==='/schools'){
     if(!main||main.querySelector('.aa-partner'))return;
     main.className='aa-school';
     main.innerHTML=`<div class="aa-partner">
-<h1>School partnerships</h1>
+<h1>School partnerships</h1><p class="aa-intro">A notice on your school board could be someone’s first step abroad.</p>
 <div class="aa-terms">
 <section><h2>What we offer</h2><p>Each month, we send your school a free bulletin with scholarships, exchanges and competitions, including deadlines and application links.</p><p>Students can bring their questions to weekly Q&A sessions with peers who’ve applied.</p></section>
 <section><h2>What we ask from your school</h2><p>Choose a teacher to stay in touch with us and share the bulletin with students.</p><p>Tell us which opportunities your students want and what makes applying difficult. We’ll use that feedback to plan upcoming bulletins and Q&As.</p></section>
@@ -120,18 +141,58 @@ if(aaPath==='/schools'){
     const controls=el('div',{className:'aa-switch',role:'group','aria-label':'Partnership details'});
     const copy=el('div',{className:'aa-copy'},controls,...sections,main.querySelector('.aa-partner>a'));
     terms.replaceChildren(figure,copy);
-    const slides=[
-      ['What we offer','campus','The painted wall of the GrEEK Campus','The GrEEK Campus · Cairo'],
-      ['Your school’s role','brick','Red brick campus building with arches','From our community’s flight logs']
+    const photos=[
+      ['campus','The painted wall of the GrEEK Campus','The GrEEK Campus · Cairo'],
+      ['innovators','AFS Global STEM Innovators programme screen','Global STEM Innovators · Pune'],
+      ['pyramid','A pyramid under a clear sky','Giza · Egypt'],
+      ['daly','Daly College after dark','Daly College · Indore'],
+      ['nightflight','City lights from an aeroplane window','A first flight abroad']
     ];
+    const bar=el('div',{className:'aa-bar'}),place=el('span');
+    figure.append(bar);
+    caption.append(place,el('strong',{},'Your students could be here.'));
+    let current=0,playing=!calm;
+    function frame(i){
+      current=(i+photos.length)%photos.length;
+      const [src,alt,label]=photos[current];
+      photo.src='/assets/real/'+src+'.webp';photo.alt=alt;
+      place.textContent='0'+(current+1)+' / 05   ·   '+label;
+      if(!calm)photo.animate([{opacity:.5,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'ease-out'});
+    }
+    const pause=el('button',{type:'button'});
+    function play(on){playing=on;pause.textContent=on?'Pause':'Play'}
+    pause.onclick=()=>play(!playing);
+    function arrow(step,label){return el('button',{type:'button','aria-label':label,onclick:()=>{play(false);frame(current+step)}},step<0?'←':'→')}
+    bar.append(arrow(-1,'Previous photo'),pause,arrow(1,'Next photo'));
+    play(playing);frame(0);
+    setInterval(()=>{if(playing&&!document.hidden&&!figure.matches(':hover,:focus-within'))frame(current+1)},4800);
+    const preview=el('details',{className:'aa-sample'});
+    preview.innerHTML='<summary>Try a school bulletin template</summary><div class="aa-paper"><img src="/assets/brand/logo-180.png" alt="Abroad Aspirants" width="65" height="71"><b>Abroad Aspirants · Student opportunities</b><label>School name<input maxlength="85" placeholder="Your school"></label><label>Choose a topic<select><option>Exchanges</option><option>Scholarships</option><option>Competitions</option></select></label><h2></h2><p></p><label>Programme name<input placeholder="Add an opportunity"></label><label>Deadline<input placeholder="Day, month and time zone"></label><label>Official application link<input placeholder="https://"></label><p>Check eligibility, costs and deadlines on the official programme website before applying.</p><b>Abroad Aspirants · abroadaspirant.in</b></div><button type="button">Print or save as PDF</button>';
+    main.firstElementChild.append(preview);
+    const topic=preview.querySelector('select');
+    function change(){
+      const [title,body]=[
+        ['Could you spend a term abroad?','Ask your teacher about exchange dates, host families and travel funding. Bring one question to our next student Q&A.'],
+        ['What could a scholarship cover?','Check whether tuition, housing and travel are included. Ask a teacher early if you need a recommendation.'],
+        ['What would your team build?','Find a teammate, read the challenge and agree on a first idea. Check the team size and submission rules together.']
+      ][topic.selectedIndex];
+      preview.querySelector('h2').textContent=title;preview.querySelector('p').textContent=body;
+    }
+    topic.onchange=change;change();
+    preview.querySelector('button').onclick=()=>window.print();
+    preview.querySelectorAll('input,select').forEach(input=>{
+      const printable=el('span',{className:'aa-print'});
+      input.after(printable);
+      input.oninput=()=>printable.textContent=input.value||'________________________';
+      input.oninput();
+    });
+    const slides=[['What we offer'],['Your school’s role']];
     function select(i){
-      const [,src,alt,label]=slides[i];
-      photo.src='/assets/real/'+src+'.webp';photo.alt=alt;caption.textContent=label;
       sections.forEach((panel,j)=>{
         panel.hidden=j!==i;
         controls.children[j].setAttribute('aria-pressed',String(j===i));
       });
-      if(!calm)for(const node of [figure,sections[i]])node.animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
+      if(!calm)for(const node of [sections[i]])node.animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
     }
     slides.forEach(([label],i)=>{
       sections[i].id='aa-panel-'+i;
